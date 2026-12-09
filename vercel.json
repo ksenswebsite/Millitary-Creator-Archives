@@ -1,6 +1,19 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/konten.ts": {
+      "includeFiles": "dist/index.html"
+    }
+  },
   "rewrites": [
+    {
+      "source": "/konten",
+      "destination": "/api/konten"
+    },
+    {
+      "source": "/konten/(.*)",
+      "destination": "/api/konten"
+    },
     {
       "source": "/((?!api/|assets/|src/|logo\\.svg).*)",
       "destination": "/index.html"

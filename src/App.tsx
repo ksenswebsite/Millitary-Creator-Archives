@@ -11,6 +11,7 @@ import {
   fetchPublishedPublications,
 } from './lib/dataService';
 import { parseCurrentRoute, type AppRoute } from './lib/routing';
+import { applyDefaultSeo } from './lib/seoClient';
 import { getStoredTheme, setStoredTheme, type ThemeMode } from './lib/storage';
 import { formatSupabaseError } from './lib/supabase';
 import type {
@@ -53,6 +54,12 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    if (route.view !== 'detail') {
+      applyDefaultSeo(route.view);
+    }
+  }, [route.view]);
 
   const loadPublications = useCallback(async () => {
     setPubsLoading(true);
@@ -157,7 +164,10 @@ export default function App() {
           )}
         </div>
 
-        <Footer />
+        <Footer
+          onResetHome={handleResetHome}
+          onSelectCategory={setSelectedCategory}
+        />
       </div>
     </MotionConfig>
   );

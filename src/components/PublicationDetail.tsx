@@ -35,6 +35,7 @@ import {
   setPostLikedState,
 } from '../lib/storage';
 import { formatSupabaseError } from '../lib/supabase';
+import { applyPublicationSeo } from '../lib/seoClient';
 import type { Publication } from '../types/database';
 import { ScrollReveal } from './MotionAndBrand';
 import { WhatsAppMarkdown } from './WhatsAppMarkdown';
@@ -90,15 +91,12 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
     }
   }, [publication?.id]);
 
-  // Update document title dynamically when reading an article
+  // Update SEO & social share meta tags when reading an article
   useEffect(() => {
     if (publication) {
-      document.title = `${publication.title} | MC – Military Creator`;
+      applyPublicationSeo(publication);
     }
-    return () => {
-      document.title = 'MC – Military Creator | Pusat Arsip & Konten Komunitas';
-    };
-  }, [publication?.title]);
+  }, [publication]);
 
   const relatedPublications = useMemo(() => {
     if (!publication) return [];
