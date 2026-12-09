@@ -1,0 +1,6 @@
+{
+  "name": "MC – Military Creator",
+  "description": "Pusat arsip dan konten resmi komunitas Military Creator seputar dunia militer, sejarah militer, peralatan, dan taktik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
