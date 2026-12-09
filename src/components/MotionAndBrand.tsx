@@ -34,6 +34,6 @@ export const BrandLogo: React.FC<{ className?: string }> = ({ className = 'w-8 h
     src="/assets/aistudio/IMG-20261129-WA0194_e5223e19.jpg"
     alt="Logo MC – Military Creator"
     referrerPolicy="no-referrer"
-    className={`rounded-md object-cover bg-black border border-[#E2E4E0] dark:border-[#23282E] ${className}`}
+    className={`rounded-md object-cover bg-black border border-[#CFD4CB] dark:border-[#23282E] ${className}`}
   />
 );

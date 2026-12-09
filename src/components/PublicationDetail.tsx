@@ -191,10 +191,10 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
   if (loading) {
     return (
       <main className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-10 animate-pulse space-y-5">
-        <div className="h-4 w-48 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
-        <div className="h-10 w-5/6 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
-        <div className="h-20 w-full rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
-        <div className="h-72 w-full rounded-lg bg-[#E2E4E0] dark:bg-[#1C2127]" />
+        <div className="h-4 w-48 rounded bg-[#E2E4DD] dark:bg-[#1C2127]" />
+        <div className="h-10 w-5/6 rounded bg-[#E2E4DD] dark:bg-[#1C2127]" />
+        <div className="h-20 w-full rounded bg-[#E2E4DD] dark:bg-[#1C2127]" />
+        <div className="h-72 w-full rounded-lg bg-[#E2E4DD] dark:bg-[#1C2127]" />
       </main>
     );
   }
@@ -202,16 +202,16 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
   if (!publication) {
     return (
       <main className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-        <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#121417] dark:text-[#F8FAFC]">
+        <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#111418] dark:text-[#F8FAFC]">
           Publikasi tidak ditemukan
         </h1>
-        <p className="mt-2 text-sm text-[#5A6068] dark:text-[#9CA3AF]">
+        <p className="mt-2 text-sm text-[#4E555E] dark:text-[#9CA3AF]">
           Dokumen yang Anda cari mungkin telah dipindahkan atau dihapus oleh administrator.
         </p>
         <button
           type="button"
           onClick={() => navigateTo('/')}
-          className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium bg-[#3F5234] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] hover:opacity-90 transition-opacity cursor-pointer"
+          className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium bg-[#334728] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] hover:opacity-90 transition-opacity cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Kembali ke Daftar Publikasi</span>
@@ -227,12 +227,12 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
       {/* Breadcrumb (DGI style) */}
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#5A6068] dark:text-[#9CA3AF]"
+        className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#4E555E] dark:text-[#9CA3AF]"
       >
         <button
           type="button"
           onClick={() => navigateTo('/')}
-          className="inline-flex items-center gap-1 hover:text-[#121417] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 hover:text-[#111418] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
         >
           <Home className="h-3.5 w-3.5" />
           <span>Beranda</span>
@@ -241,12 +241,12 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
         <button
           type="button"
           onClick={() => navigateTo('/')}
-          className="hover:text-[#121417] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
+          className="hover:text-[#111418] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
         >
           {publication.category}
         </button>
         <ChevronRight className="h-3.5 w-3.5 opacity-60" />
-        <span className="truncate max-w-[200px] sm:max-w-xs text-[#121417] dark:text-[#E2E6EC]">
+        <span className="truncate max-w-[200px] sm:max-w-xs text-[#111418] dark:text-[#E2E6EC] font-medium">
           {publication.title}
         </span>
       </nav>
@@ -254,31 +254,31 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
       {/* Article Header */}
       <article className="mt-6">
         <header className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#3F5234] dark:text-[#D4B46A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#334728] dark:text-[#D4B46A]">
             {publication.category}
           </p>
 
-          <h1 className="mt-2.5 font-serif-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.18] tracking-tight text-[#121417] dark:text-[#F8FAFC] text-balance">
+          <h1 className="mt-2.5 font-serif-editorial text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.18] tracking-tight text-[#111418] dark:text-[#F8FAFC] text-balance">
             {publication.title}
           </h1>
 
-          <p className="mt-4 text-base sm:text-lg text-[#4B5563] dark:text-[#B0B7C0] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#3B424A] dark:text-[#B0B7C0] leading-relaxed">
             {publication.summary}
           </p>
 
           {/* Clean Author, Date, Metrics & DGI-style Share Strip */}
-          <div className="mt-6 border-t border-b border-[#E2E4E0] dark:border-[#23282E] py-4 space-y-4">
+          <div className="mt-6 border-t border-b border-[#D4D7D0] dark:border-[#23282E] py-4 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <p className="text-sm font-semibold text-[#3F5234] dark:text-[#D4B46A]">
+                <p className="text-sm font-semibold text-[#334728] dark:text-[#D4B46A]">
                   {publication.author}
                 </p>
-                <p className="mt-0.5 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+                <p className="mt-0.5 text-xs text-[#4E555E] dark:text-[#9CA3AF] tabular-nums">
                   {formatDateTimeIndonesian(publication.created_at)}
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+              <div className="flex items-center gap-4 text-xs text-[#4E555E] dark:text-[#9CA3AF] tabular-nums">
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Clock className="h-3.5 w-3.5" />
                   <span>{readMinutes} menit baca</span>
@@ -293,7 +293,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               {/* Bagikan (DGI Circular Official Brand Icons) */}
               <div className="flex items-center gap-2.5">
-                <span className="text-xs sm:text-sm font-medium text-[#5A6068] dark:text-[#9CA3AF] mr-0.5">
+                <span className="text-xs sm:text-sm font-medium text-[#4E555E] dark:text-[#9CA3AF] mr-0.5">
                   Bagikan:
                 </span>
 
@@ -360,11 +360,11 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   onClick={handleCopyLink}
                   aria-label="Salin tautan publikasi"
                   title="Salin tautan publikasi"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 bg-[#E2E4E0] text-[#121417] dark:bg-[#23282E] dark:text-[#F1F3F5] hover:opacity-85 transition-opacity cursor-pointer text-xs font-medium"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 bg-white border border-[#D4D7D0] text-[#111418] hover:bg-[#EAECE7] dark:bg-[#23282E] dark:border-transparent dark:text-[#F1F3F5] dark:hover:opacity-85 transition-colors cursor-pointer text-xs font-medium shadow-[0_1px_2px_rgba(17,20,24,0.03)] dark:shadow-none"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-4 w-4 text-[#3F5234] dark:text-[#D4B46A]" />
+                      <Check className="h-4 w-4 text-[#334728] dark:text-[#D4B46A]" />
                       <span>Tersalin</span>
                     </>
                   ) : (
@@ -381,8 +381,8 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                 aria-pressed={liked}
                 className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums shrink-0 ${
                   liked
-                    ? 'bg-[#3F5234] text-white border-[#3F5234] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
-                    : 'bg-white dark:bg-[#13171A] text-[#121417] dark:text-[#F1F3F5] border-[#E2E4E0] dark:border-[#23282E] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127]'
+                    ? 'bg-[#334728] text-white border-[#334728] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
+                    : 'bg-white dark:bg-[#13171A] text-[#111418] dark:text-[#F1F3F5] border-[#D4D7D0] dark:border-[#23282E] hover:bg-[#EAECE7] dark:hover:bg-[#1C2127] shadow-[0_1px_2px_rgba(17,20,24,0.03)] dark:shadow-none'
                 }`}
               >
                 <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-current' : ''}`} />
@@ -396,7 +396,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
         {/* Supporting Image (Uncropped clean framing) */}
         {publication.image_url && !imageError && (
           <figure className="mt-7 max-w-3xl">
-            <div className="relative group overflow-hidden rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-[#E7E9E5] dark:bg-[#0B0D0F]">
+            <div className="relative group overflow-hidden rounded-lg border border-[#D4D7D0] dark:border-[#23282E] bg-[#E8EAE4] dark:bg-[#0B0D0F] shadow-[0_1px_3px_rgba(17,20,24,0.05)] dark:shadow-none">
               <img
                 src={publication.image_url}
                 alt={publication.image_caption || publication.title}
@@ -414,7 +414,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
               </button>
             </div>
             {publication.image_caption && (
-              <figcaption className="mt-2 font-serif-editorial text-xs sm:text-sm italic text-[#5A6068] dark:text-[#9CA3AF]">
+              <figcaption className="mt-2 font-serif-editorial text-xs sm:text-sm italic text-[#4E555E] dark:text-[#9CA3AF]">
                 {publication.image_caption}
               </figcaption>
             )}
@@ -456,11 +456,11 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
 
       {/* Related Publications ("Baca juga" - Screenshot 1 layout) */}
       {relatedPublications.length > 0 && (
-        <section className="mt-14 border-t border-[#E2E4E0] dark:border-[#23282E] pt-8 max-w-3xl">
-          <h2 className="font-serif-editorial text-2xl font-bold text-[#121417] dark:text-[#F8FAFC]">
+        <section className="mt-14 border-t border-[#D4D7D0] dark:border-[#23282E] pt-8 max-w-3xl">
+          <h2 className="font-serif-editorial text-2xl font-bold text-[#111418] dark:text-[#F8FAFC]">
             Baca juga
           </h2>
-          <div className="mt-4 divide-y divide-[#E2E4E0] dark:divide-[#23282E]">
+          <div className="mt-4 divide-y divide-[#D4D7D0] dark:divide-[#23282E]">
             {relatedPublications.map((rel) => (
               <ScrollReveal key={rel.id}>
                 <article
@@ -476,19 +476,19 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   className="group flex items-start justify-between gap-4 sm:gap-6 py-5 cursor-pointer"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#3F5234] dark:text-[#D4B46A]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#334728] dark:text-[#D4B46A]">
                       {rel.category}
                     </p>
-                    <h3 className="mt-1.5 font-serif-editorial text-base sm:text-lg font-bold leading-snug text-[#121417] dark:text-[#F8FAFC] group-hover:text-[#3F5234] dark:group-hover:text-[#D4B46A] transition-colors">
+                    <h3 className="mt-1.5 font-serif-editorial text-base sm:text-lg font-bold leading-snug text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#334728] dark:group-hover:text-[#D4B46A] transition-colors">
                       {rel.title}
                     </h3>
-                    <p className="mt-2 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+                    <p className="mt-2 text-xs text-[#4E555E] dark:text-[#9CA3AF] tabular-nums">
                       {formatDateIndonesian(rel.created_at)} · {formatCount(rel.views)} dilihat
                     </p>
                   </div>
 
                   {rel.image_url && (
-                    <div className="w-24 h-18 sm:w-32 sm:h-22 shrink-0 overflow-hidden rounded-md border border-[#E2E4E0] dark:border-[#23282E] bg-[#E7E9E5] dark:bg-[#161B20]">
+                    <div className="w-24 h-18 sm:w-32 sm:h-22 shrink-0 overflow-hidden rounded-md border border-[#D4D7D0] dark:border-[#23282E] bg-[#E8EAE4] dark:bg-[#161B20]">
                       <img
                         src={rel.image_url}
                         alt={rel.title}

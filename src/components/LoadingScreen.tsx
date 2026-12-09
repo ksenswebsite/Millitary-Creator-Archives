@@ -18,7 +18,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ label }) => {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F7F7F5] dark:bg-[#0B0D0F] px-6 select-none"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F2F3EF] dark:bg-[#0B0D0F] px-6 select-none"
     >
       <div className="flex flex-col items-center gap-5">
         {/* Lucide BookOpen Icon: dimulai tidak utuh lalu digambar hingga utuh */}
@@ -32,7 +32,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ label }) => {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="h-14 w-14 text-[#121417]/10 dark:text-white/10"
+            className="h-14 w-14 text-[#111418]/12 dark:text-white/10"
           >
             <path d={BOOK_OUTLINE_PATH} />
             <path d={BOOK_SPINE_PATH} />
@@ -47,7 +47,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ label }) => {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="absolute inset-0 h-14 w-14 text-[#3F5234] dark:text-[#D4B46A]"
+            className="absolute inset-0 h-14 w-14 text-[#334728] dark:text-[#D4B46A]"
           >
             <motion.path
               d={BOOK_OUTLINE_PATH}
@@ -72,16 +72,16 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ label }) => {
 
         {/* Status label & subtle hairline progress */}
         <div className="flex flex-col items-center gap-2.5">
-          <p className="text-xs sm:text-sm font-medium tracking-[0.06em] text-[#5A6068] dark:text-[#9CA3AF]">
+          <p className="text-xs sm:text-sm font-medium tracking-[0.06em] text-[#474E57] dark:text-[#9CA3AF]">
             {label}
           </p>
-          <div className="h-[2px] w-28 overflow-hidden rounded-full bg-[#E2E4E0] dark:bg-[#23282E]">
+          <div className="h-[2px] w-28 overflow-hidden rounded-full bg-[#D4D7D0] dark:bg-[#23282E]">
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: 2.85, ease: 'linear' }}
               style={{ transformOrigin: 'left' }}
-              className="h-full w-full bg-[#3F5234] dark:bg-[#D4B46A]"
+              className="h-full w-full bg-[#334728] dark:bg-[#D4B46A]"
             />
           </div>
         </div>

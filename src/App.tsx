@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 import { LinkHubView } from './components/LinkHubView';
@@ -132,13 +132,16 @@ export default function App() {
         ? 'Memuat Konten'
         : 'Memuat Arsip';
 
+  const pageKey =
+    route.view === 'detail' ? `detail-${route.slug}` : route.view;
+
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {showLoadingScreen && <LoadingScreen label={loadingLabel} />}
       </AnimatePresence>
 
-      <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#121417] dark:bg-[#0B0D0F] dark:text-[#F1F3F5] transition-colors duration-200">
+      <div className="min-h-screen flex flex-col bg-[#F2F3EF] text-[#111418] dark:bg-[#0B0D0F] dark:text-[#F1F3F5] transition-colors duration-200">
         <Navbar
           currentView={route.view}
           theme={theme}
@@ -147,42 +150,52 @@ export default function App() {
         />
 
         <div className="flex-1">
-          {route.view === 'home' && (
-            <PublicationFeed
-              publications={publications}
-              loading={pubsLoading}
-              errorMsg={pubsError}
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-              searchQuery={searchQuery}
-              onSearchChange={setSearchQuery}
-              onRetry={loadPublications}
-            />
-          )}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={pageKey}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {route.view === 'home' && (
+                <PublicationFeed
+                  publications={publications}
+                  loading={pubsLoading}
+                  errorMsg={pubsError}
+                  selectedCategory={selectedCategory}
+                  onSelectCategory={setSelectedCategory}
+                  searchQuery={searchQuery}
+                  onSearchChange={setSearchQuery}
+                  onRetry={loadPublications}
+                />
+              )}
 
-          {route.view === 'detail' && (
-            <PublicationDetail
-              slug={route.slug}
-              publications={publications}
-              loading={pubsLoading}
-              errorMsg={pubsError}
-              onRetry={loadPublications}
-              onUpdateLocalCounts={handleUpdateLocalCounts}
-            />
-          )}
+              {route.view === 'detail' && (
+                <PublicationDetail
+                  slug={route.slug}
+                  publications={publications}
+                  loading={pubsLoading}
+                  errorMsg={pubsError}
+                  onRetry={loadPublications}
+                  onUpdateLocalCounts={handleUpdateLocalCounts}
+                />
+              )}
 
-          {route.view === 'link-hub' && (
-            <LinkHubView
-              links={linkHubItems}
-              loading={linksLoading}
-              errorMsg={linksError}
-              onRetry={loadLinks}
-            />
-          )}
+              {route.view === 'link-hub' && (
+                <LinkHubView
+                  links={linkHubItems}
+                  loading={linksLoading}
+                  errorMsg={linksError}
+                  onRetry={loadLinks}
+                />
+              )}
 
-          {route.view === 'admin' && (
-            <AdminPanel onPublicDataChanged={handlePublicDataChanged} />
-          )}
+              {route.view === 'admin' && (
+                <AdminPanel onPublicDataChanged={handlePublicDataChanged} />
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <Footer

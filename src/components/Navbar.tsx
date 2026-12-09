@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandLogo } from './MotionAndBrand';
 import { navigateTo } from '../lib/routing';
@@ -41,30 +42,37 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinkClass = (active: boolean) =>
     `text-sm font-medium whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 ${
       active
-        ? 'border-[#3F5234] text-[#121417] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
-        : 'border-transparent text-[#5A6068] hover:text-[#121417] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5]'
+        ? 'border-[#334728] text-[#111418] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
+        : 'border-transparent text-[#4E555E] hover:text-[#111418] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5]'
     }`;
 
   return (
     <>
-      {mobileMenuOpen && (
-        <div
-          aria-hidden="true"
-          onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 top-14 z-30 bg-black/35 dark:bg-black/60 backdrop-blur-[1px] md:hidden"
-        />
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="mobile-backdrop"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 top-14 z-30 bg-black/35 dark:bg-black/60 backdrop-blur-[1px] md:hidden"
+          />
+        )}
+      </AnimatePresence>
 
-      <header className="sticky top-0 z-40 border-b border-[#E2E4E0] dark:border-[#23282E] bg-[#F7F7F5]/95 dark:bg-[#0B0D0F]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-[#D4D7D0] dark:border-[#23282E] bg-white/95 dark:bg-[#0B0D0F]/95 backdrop-blur-sm shadow-[0_1px_3px_rgba(17,20,24,0.04)] dark:shadow-none transition-colors duration-200">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8">
           {/* Zone 1: Single-line Brand */}
           <button
             type="button"
             onClick={() => handleNav('/', true)}
-            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F5234] dark:focus-visible:ring-[#D4B46A] rounded"
+            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334728] dark:focus-visible:ring-[#D4B46A] rounded"
           >
             <BrandLogo className="w-7 h-7 shrink-0" />
-            <span className="text-base sm:text-lg font-bold tracking-tight text-[#121417] dark:text-[#F8FAFC]">
+            <span className="text-base sm:text-lg font-bold tracking-tight text-[#111418] dark:text-[#F8FAFC]">
               MC – Military Creator
             </span>
           </button>
@@ -97,70 +105,133 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </nav>
 
-          {/* Zone 3: Theme Toggle + Mobile Menu Button */}
+          {/* Zone 3: Theme Toggle + Mobile Menu Button with icon transition animations */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
+              whileHover={{ scale: 1.04 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Ubah ke mode terang' : 'Ubah ke mode gelap'}
               title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F5234] dark:focus-visible:ring-[#D4B46A]"
+              className="relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-md border border-[#D4D7D0] dark:border-[#23282E] bg-[#F5F6F2] dark:bg-[#13171A] text-[#111418] dark:text-[#F1F3F5] hover:bg-[#E8EAE4] dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334728] dark:focus-visible:ring-[#D4B46A]"
             >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                {theme === 'dark' ? (
+                  <motion.span
+                    key="sun-icon"
+                    initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-flex items-center justify-center text-[#D4B46A]"
+                  >
+                    <Sun className="h-4 w-4" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="moon-icon"
+                    initial={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-flex items-center justify-center text-[#334728]"
+                  >
+                    <Moon className="h-4 w-4" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
+              whileHover={{ scale: 1.04 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-md border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] transition-colors cursor-pointer"
+              className="relative inline-flex md:hidden h-10 w-10 items-center justify-center overflow-hidden rounded-md border border-[#D4D7D0] dark:border-[#23282E] bg-[#F5F6F2] dark:bg-[#13171A] text-[#111418] dark:text-[#F1F3F5] hover:bg-[#E8EAE4] dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334728] dark:focus-visible:ring-[#D4B46A]"
             >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                {mobileMenuOpen ? (
+                  <motion.span
+                    key="close-icon"
+                    initial={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    <X className="h-4 w-4" />
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="menu-icon"
+                    initial={{ opacity: 0, rotate: 90, scale: 0.7 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: -90, scale: 0.7 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    <Menu className="h-4 w-4" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
           </div>
         </div>
 
         {/* Mobile Navigation Overlay Drawer */}
-        {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 z-50 border-t border-b border-[#E2E4E0] dark:border-[#23282E] bg-[#F7F7F5] dark:bg-[#0B0D0F] shadow-xl px-4 py-3">
-            <nav className="flex flex-col gap-1" aria-label="Navigasi seluler">
-              <button
-                type="button"
-                onClick={() => handleNav('/', true)}
-                className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-                  currentView === 'home' || currentView === 'detail'
-                    ? 'bg-[#E7E9E5] text-[#121417] dark:bg-[#13171A] dark:text-[#D4B46A]'
-                    : 'text-[#5A6068] dark:text-[#9CA3AF]'
-                }`}
-              >
-                Publikasi
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('/link-hub')}
-                className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-                  currentView === 'link-hub'
-                    ? 'bg-[#E7E9E5] text-[#121417] dark:bg-[#13171A] dark:text-[#D4B46A]'
-                    : 'text-[#5A6068] dark:text-[#9CA3AF]'
-                }`}
-              >
-                Link Hub
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('/admin')}
-                className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-                  currentView === 'admin'
-                    ? 'bg-[#E7E9E5] text-[#121417] dark:bg-[#13171A] dark:text-[#D4B46A]'
-                    : 'text-[#5A6068] dark:text-[#9CA3AF]'
-                }`}
-              >
-                Panel Admin
-              </button>
-            </nav>
-          </div>
-        )}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              key="mobile-drawer"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="md:hidden absolute top-full left-0 right-0 z-50 border-t border-b border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#0B0D0F] shadow-xl px-4 py-3"
+            >
+              <nav className="flex flex-col gap-1" aria-label="Navigasi seluler">
+                <button
+                  type="button"
+                  onClick={() => handleNav('/', true)}
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                    currentView === 'home' || currentView === 'detail'
+                      ? 'bg-[#EAECE6] text-[#111418] dark:bg-[#13171A] dark:text-[#D4B46A]'
+                      : 'text-[#4E555E] hover:bg-[#F5F6F2] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
+                  }`}
+                >
+                  Publikasi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('/link-hub')}
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                    currentView === 'link-hub'
+                      ? 'bg-[#EAECE6] text-[#111418] dark:bg-[#13171A] dark:text-[#D4B46A]'
+                      : 'text-[#4E555E] hover:bg-[#F5F6F2] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
+                  }`}
+                >
+                  Link Hub
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('/admin')}
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                    currentView === 'admin'
+                      ? 'bg-[#EAECE6] text-[#111418] dark:bg-[#13171A] dark:text-[#D4B46A]'
+                      : 'text-[#4E555E] hover:bg-[#F5F6F2] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
+                  }`}
+                >
+                  Panel Admin
+                </button>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );
