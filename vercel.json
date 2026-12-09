@@ -12,7 +12,7 @@
     },
     {
       "source": "/konten/(.*)",
-      "destination": "/api/konten"
+      "destination": "/api/konten?slug=$1"
     },
     {
       "source": "/((?!api/|assets/|src/|logo\\.svg).*)",

@@ -56,9 +56,21 @@ function isSafeHttpUrl(url: string | null | undefined): url is string {
   }
 }
 
+function parseSafeRelativeUrl(rawUrl: string): URL {
+  const normalized =
+    rawUrl.startsWith('http://') || rawUrl.startsWith('https://')
+      ? rawUrl
+      : `/${rawUrl.replace(/^\/+/, '')}`;
+  try {
+    return new URL(normalized, 'http://localhost');
+  } catch {
+    return new URL('/', 'http://localhost');
+  }
+}
+
 export function extractSlugFromRequestUrl(rawUrl: string): string | null {
   try {
-    const parsed = new URL(rawUrl, 'http://localhost');
+    const parsed = parseSafeRelativeUrl(rawUrl);
     const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
     const search = parsed.search;
     const params = parsed.searchParams;
@@ -133,7 +145,7 @@ export function injectSeoMetaIntoHtml(
     ? `${safeOrigin}${DEFAULT_IMAGE_PATH}`
     : DEFAULT_IMAGE_PATH;
 
-  const pathname = new URL(rawUrl, 'http://localhost').pathname.replace(/\/+$/, '') || '/';
+  const pathname = parseSafeRelativeUrl(rawUrl).pathname.replace(/\/+$/, '') || '/';
   const isLinkHub = pathname === '/link-hub';
 
   const pageTitle = publication
