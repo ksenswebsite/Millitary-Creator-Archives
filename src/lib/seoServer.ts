@@ -172,7 +172,7 @@ export function injectSeoMetaIntoHtml(
       : defaultImageUrl;
 
   const canonicalUrl = publication
-    ? `${safeOrigin}/konten?=${publication.slug.replace(/-+/g, '+')}/`
+    ? `${safeOrigin}/konten/${publication.slug}`
     : safeOrigin
       ? `${safeOrigin}${pathname === '/' ? '/' : pathname}`
       : '/';
@@ -216,14 +216,15 @@ export function injectSeoMetaIntoHtml(
 
   const extraMetaLines: string[] = [
     `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
-    `<meta property="og:site_name" content="MC – Military Creator" />`,
-    `<meta property="og:locale" content="id_ID" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(ogTitle)}" />`,
-    `<meta name="twitter:title" content="${escapeHtmlAttr(ogTitle)}" />`,
-    `<meta name="twitter:description" content="${escapeHtmlAttr(description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtmlAttr(imageUrl)}" />`,
   ];
+
+  if (imageUrl.startsWith('https://')) {
+    extraMetaLines.push(
+      `<meta property="og:image:secure_url" content="${escapeHtmlAttr(imageUrl)}" />`
+    );
+  }
 
   if (publication) {
     extraMetaLines.push(
@@ -264,6 +265,18 @@ export function injectSeoMetaIntoHtml(
   html = html.replace(
     /<meta\s+property="og:image"[\s\S]*?\/>/i,
     `<meta property="og:image" content="${escapeHtmlAttr(imageUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"[\s\S]*?\/>/i,
+    `<meta name="twitter:title" content="${escapeHtmlAttr(ogTitle)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/i,
+    `<meta name="twitter:description" content="${escapeHtmlAttr(description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"[\s\S]*?\/>/i,
+    `<meta name="twitter:image" content="${escapeHtmlAttr(imageUrl)}" />`
   );
 
   // Strip any previously injected dynamic SEO tags if present, then insert fresh block before </head>

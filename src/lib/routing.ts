@@ -56,8 +56,8 @@ export function parseCurrentRoute(): AppRoute {
 }
 
 export function buildPublicationPath(slug: string): string {
-  const querySlug = slug.trim().replace(/-+/g, '+');
-  return `/konten?=${querySlug}/`;
+  const cleanSlug = slugify(slug);
+  return cleanSlug ? `/konten/${cleanSlug}` : '/';
 }
 
 export function buildPublicationShareUrl(slug: string): string {
