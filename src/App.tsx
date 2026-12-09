@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
 import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 import { LinkHubView } from './components/LinkHubView';
+import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
 import { PublicationDetail } from './components/PublicationDetail';
 import { PublicationFeed } from './components/PublicationFeed';
@@ -23,6 +24,7 @@ import type {
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() => parseCurrentRoute());
   const [theme, setTheme] = useState<ThemeMode>(() => getStoredTheme());
+  const [showLoadingScreen, setShowLoadingScreen] = useState(true);
 
   const [publications, setPublications] = useState<Publication[]>([]);
   const [pubsLoading, setPubsLoading] = useState(true);
@@ -34,6 +36,14 @@ export default function App() {
 
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Initial 3-second minimalist loading screen
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowLoadingScreen(false);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Sync theme class on <html>
   useEffect(() => {
@@ -115,8 +125,19 @@ export default function App() {
     loadLinks();
   };
 
+  const loadingLabel =
+    route.view === 'link-hub'
+      ? 'Memuat LinkHub'
+      : route.view === 'detail'
+        ? 'Memuat Konten'
+        : 'Memuat Arsip';
+
   return (
     <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {showLoadingScreen && <LoadingScreen label={loadingLabel} />}
+      </AnimatePresence>
+
       <div className="min-h-screen flex flex-col bg-[#F7F7F5] text-[#121417] dark:bg-[#0B0D0F] dark:text-[#F1F3F5] transition-colors duration-200">
         <Navbar
           currentView={route.view}
