@@ -1,11 +1,19 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Archive,
+  BookOpen,
+  Calendar,
   Eye,
   FileText,
+  GraduationCap,
   Heart,
+  Layers,
+  MessageSquare,
+  Newspaper,
   RefreshCw,
   Search,
+  Users,
   X,
 } from 'lucide-react';
 import { formatCount, formatDateIndonesian } from '../lib/format';
@@ -30,20 +38,40 @@ interface PublicationFeedProps {
 
 const ALL_FILTERS: FilterCategory[] = ['Semua', ...PUBLICATION_CATEGORIES];
 
-const ThumbnailImage: React.FC<{
+function renderCategoryIcon(category: FilterCategory, className = 'h-3.5 w-3.5') {
+  switch (category) {
+    case 'Semua':
+      return <Layers className={className} />;
+    case 'Artikel':
+      return <FileText className={className} />;
+    case 'Materi':
+      return <GraduationCap className={className} />;
+    case 'Berita':
+      return <Newspaper className={className} />;
+    case 'Arsip':
+      return <Archive className={className} />;
+    case 'Berita Komunitas':
+      return <Users className={className} />;
+    case 'Opini':
+      return <MessageSquare className={className} />;
+    default:
+      return <FileText className={className} />;
+  }
+}
+
+const CardCoverImage: React.FC<{
   src: string | null;
   alt: string;
-  className?: string;
-}> = ({ src, alt, className = '' }) => {
+}> = ({ src, alt }) => {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
     return (
       <div
-        className={`flex items-center justify-center bg-[#E7E9E5] dark:bg-[#161B20] text-[#5A6068] dark:text-[#6B7280] ${className}`}
+        className="flex h-full w-full items-center justify-center bg-[#E7E9E5] dark:bg-[#161B20] text-[#5A6068] dark:text-[#6B7280]"
         aria-hidden="true"
       >
-        <FileText className="w-6 h-6 opacity-60" />
+        <FileText className="h-8 w-8 opacity-50" />
       </div>
     );
   }
@@ -56,7 +84,7 @@ const ThumbnailImage: React.FC<{
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className={`object-cover w-full h-full ${className}`}
+      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
     />
   );
 };
@@ -107,65 +135,68 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
     });
   }, [publications, selectedCategory, searchQuery]);
 
-  const showLeadStory =
-    selectedCategory === 'Semua' &&
-    searchQuery.trim() === '' &&
-    filteredPublications.length > 0;
-  const leadPublication = showLeadStory ? filteredPublications[0] : null;
-  const listPublications = showLeadStory
-    ? filteredPublications.slice(1)
-    : filteredPublications;
-
   const openPublication = (slug: string) => {
     navigateTo(buildPublicationPath(slug));
   };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      {/* Editorial Intro & Search */}
-      <section className="border-b border-[#E2E4E0] dark:border-[#23282E] pb-6 sm:pb-8">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-          <div className="max-w-2xl">
-            <h1 className="font-serif-editorial text-3xl sm:text-4xl font-bold tracking-tight text-[#121417] dark:text-[#F8FAFC] text-balance">
-              Pusat Arsip &amp; Publikasi
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-[#5A6068] dark:text-[#9CA3AF] leading-relaxed">
-              Dokumentasi edukatif, kajian sejarah militer, analisis peralatan, taktik,
-              dan informasi resmi komunitas Military Creator.
-            </p>
-          </div>
-
-          <div className="w-full lg:w-80 shrink-0">
-            <label htmlFor="archive-search" className="sr-only">
-              Cari publikasi berdasarkan judul atau isi dokumen
-            </label>
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5A6068] dark:text-[#9CA3AF]" />
-              <input
-                id="archive-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Cari judul atau isi dokumen..."
-                className="w-full h-11 rounded-md border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] pl-10 pr-9 text-sm text-[#121417] dark:text-[#F1F3F5] placeholder:text-[#5A6068]/70 dark:placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#3F5234] dark:focus:ring-[#D4B46A]"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => onSearchChange('')}
-                  aria-label="Hapus pencarian"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5A6068] hover:text-[#121417] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </div>
-          </div>
+    <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      {/* Intro Box (Reference 1 Style) */}
+      <section className="rounded-xl border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 sm:p-7">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5A6068] dark:text-[#9CA3AF]">
+          MC Center
+        </p>
+        <div className="mt-2 flex items-center gap-2.5">
+          <BookOpen className="h-5 w-5 text-[#3F5234] dark:text-[#D4B46A] shrink-0" />
+          <h1 className="text-base sm:text-lg font-bold uppercase tracking-wide text-[#121417] dark:text-[#F8FAFC]">
+            Pusat Arsip Military Creator
+          </h1>
         </div>
+        <p className="mt-2.5 text-sm sm:text-[15px] text-[#4B5563] dark:text-[#B0B7C0] leading-relaxed max-w-3xl">
+          Pusat arsip, materi, artikel, berita, dan opini resmi komunitas Military
+          Creator. Gunakan panel pencarian atau filter kategori di bawah ini untuk
+          menemukan dokumen dengan cepat.
+        </p>
+      </section>
 
-        {/* Category Filter Bar */}
+      {/* Search Panel (Reference 1 Style) */}
+      <section aria-label="Pencarian dokumen">
+        <label
+          htmlFor="archive-search"
+          className="block text-[11px] font-semibold uppercase tracking-widest text-[#5A6068] dark:text-[#9CA3AF] mb-2.5"
+        >
+          Pencarian Dokumen
+        </label>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#5A6068] dark:text-[#9CA3AF]" />
+          <input
+            id="archive-search"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Cari judul atau isi dokumen..."
+            className="w-full h-11 rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] pl-10 pr-10 text-sm text-[#121417] dark:text-[#F1F3F5] placeholder:text-[#5A6068]/70 dark:placeholder:text-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#3F5234] dark:focus:ring-[#D4B46A]"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              aria-label="Hapus pencarian"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#5A6068] hover:text-[#121417] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5] cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* Category Filter Bar (Reference 1 Style) */}
+      <section aria-label="Saring kategori">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5A6068] dark:text-[#9CA3AF] mb-2.5">
+          Saring Kategori
+        </p>
         <div
-          className="mt-6 flex items-center gap-2 overflow-x-auto pb-1"
+          className="flex items-center gap-2 overflow-x-auto pb-1.5"
           role="tablist"
           aria-label="Filter kategori publikasi"
         >
@@ -178,21 +209,30 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectCategory(category)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wide whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                   active
-                    ? 'bg-[#3F5234] text-white border-[#3F5234] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
+                    ? 'bg-[#3F5234] text-white border-[#3F5234] dark:bg-[#1C2127] dark:text-[#F8FAFC] dark:border-[#D4B46A]'
                     : 'bg-white dark:bg-[#13171A] text-[#4B5563] dark:text-[#9CA3AF] border-[#E2E4E0] dark:border-[#23282E] hover:text-[#121417] dark:hover:text-[#F1F3F5] hover:border-[#C8CCC5] dark:hover:border-[#343B44]'
                 }`}
               >
+                <span
+                  className={
+                    active
+                      ? 'text-white dark:text-[#D4B46A]'
+                      : 'text-[#5A6068] dark:text-[#6B7280]'
+                  }
+                >
+                  {renderCategoryIcon(category, 'h-3.5 w-3.5')}
+                </span>
                 <span>{category}</span>
                 <span
-                  className={`tabular-nums text-xs ${
+                  className={`tabular-nums rounded px-1.5 py-0.5 text-[11px] ${
                     active
-                      ? 'text-white/85 dark:text-[#0B0D0F]/80'
-                      : 'text-[#6B7280] dark:text-[#6B7280]'
+                      ? 'bg-black/20 text-white dark:bg-[#0B0D0F] dark:text-[#D4B46A]'
+                      : 'bg-[#F0F1EE] text-[#4B5563] dark:bg-[#0B0D0F] dark:text-[#9CA3AF]'
                   }`}
                 >
-                  ({formatCount(categoryCounts[category])})
+                  {formatCount(categoryCounts[category])}
                 </span>
               </button>
             );
@@ -200,11 +240,25 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
         </div>
       </section>
 
+      {/* Results Header */}
+      <div className="flex items-center justify-between gap-4 border-t border-[#E2E4E0] dark:border-[#23282E] pt-5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5A6068] dark:text-[#9CA3AF]">
+          {searchQuery.trim() || selectedCategory !== 'Semua'
+            ? 'Hasil Pencarian'
+            : 'Daftar Publikasi'}
+        </p>
+        {!loading && !errorMsg && (
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+            {formatCount(filteredPublications.length)} Publikasi Ditemukan
+          </p>
+        )}
+      </div>
+
       {/* Error State */}
       {errorMsg && (
         <section
           role="alert"
-          className="mt-8 rounded-lg border border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+          className="rounded-lg border border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
@@ -228,21 +282,23 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
         </section>
       )}
 
-      {/* Loading Skeleton */}
+      {/* Loading Skeleton Cards */}
       {loading && !errorMsg && (
-        <section className="mt-8 space-y-6" aria-label="Memuat publikasi">
-          {[1, 2, 3, 4].map((item) => (
+        <section
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          aria-label="Memuat publikasi"
+        >
+          {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="flex items-start justify-between gap-6 border-b border-[#E2E4E0] dark:border-[#23282E] pb-6 animate-pulse"
+              className="rounded-xl border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] overflow-hidden animate-pulse"
             >
-              <div className="flex-1 space-y-3">
-                <div className="h-3 w-20 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
-                <div className="h-6 w-3/4 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
-                <div className="h-4 w-full max-w-xl rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
-                <div className="h-3 w-48 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
+              <div className="aspect-[16/10] w-full bg-[#E2E4E0] dark:bg-[#1C2127]" />
+              <div className="p-5 space-y-3">
+                <div className="h-3 w-28 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
+                <div className="h-5 w-3/4 rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
+                <div className="h-4 w-full rounded bg-[#E2E4E0] dark:bg-[#1C2127]" />
               </div>
-              <div className="w-28 h-20 sm:w-40 sm:h-28 rounded-md bg-[#E2E4E0] dark:bg-[#1C2127] shrink-0" />
             </div>
           ))}
         </section>
@@ -250,7 +306,7 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
 
       {/* Empty State */}
       {!loading && !errorMsg && filteredPublications.length === 0 && (
-        <section className="mt-12 rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-6 py-12 text-center">
+        <section className="rounded-xl border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-6 py-12 text-center">
           <FileText className="mx-auto h-8 w-8 text-[#5A6068] dark:text-[#6B7280]" />
           <h2 className="mt-3 text-base font-semibold text-[#121417] dark:text-[#F8FAFC]">
             Belum ada publikasi yang ditemukan
@@ -275,129 +331,70 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
         </section>
       )}
 
-      {/* Lead Featured Story (above the fold, immediate render) */}
-      {!loading && !errorMsg && leadPublication && (
-        <section className="mt-8 border-b border-[#E2E4E0] dark:border-[#23282E] pb-8">
-          <article
-            onClick={() => openPublication(leadPublication.slug)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openPublication(leadPublication.slug);
-              }
-            }}
-            tabIndex={0}
-            role="button"
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F5234] dark:focus-visible:ring-[#D4B46A] rounded-lg"
-          >
-            <div className="lg:col-span-7 overflow-hidden rounded-lg border border-[#E2E4E0] dark:border-[#23282E] aspect-[16/10] lg:aspect-auto lg:min-h-[300px]">
-              <ThumbnailImage
-                src={leadPublication.image_url}
-                alt={leadPublication.title}
-                className="transition-transform duration-300 group-hover:scale-[1.02]"
-              />
-            </div>
-
-            <div className="lg:col-span-5 flex flex-col justify-between py-1">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#3F5234] dark:text-[#D4B46A]">
-                  {leadPublication.category}
-                </p>
-                <h2 className="mt-2 font-serif-editorial text-2xl sm:text-3xl font-bold leading-snug text-[#121417] dark:text-[#F8FAFC] group-hover:text-[#3F5234] dark:group-hover:text-[#D4B46A] transition-colors text-balance">
-                  {leadPublication.title}
-                </h2>
-                <p className="mt-3 text-sm sm:text-base text-[#5A6068] dark:text-[#9CA3AF] leading-relaxed line-clamp-4">
-                  {leadPublication.summary}
-                </p>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-[#E2E4E0] dark:border-[#23282E] flex flex-wrap items-center justify-between gap-3 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
-                <div className="flex items-center gap-2">
-                  <span className="font-medium text-[#121417] dark:text-[#E2E6EC]">
-                    {leadPublication.author}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{formatDateIndonesian(leadPublication.created_at)}</span>
+      {/* Cards Grid (Reference 1 & 2 Layout) */}
+      {!loading && !errorMsg && filteredPublications.length > 0 && (
+        <section
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+          aria-label="Daftar publikasi"
+        >
+          {filteredPublications.map((pub, idx) => (
+            <ScrollReveal key={pub.id} delay={Math.min(idx * 0.04, 0.16)}>
+              <article
+                onClick={() => openPublication(pub.slug)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openPublication(pub.slug);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                className="group h-full flex flex-col rounded-xl border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] overflow-hidden hover:border-[#3F5234] dark:hover:border-[#D4B46A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F5234] dark:focus-visible:ring-[#D4B46A]"
+              >
+                {/* Cover Image with Category Overlay */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E7E9E5] dark:bg-[#0B0D0F] border-b border-[#E2E4E0] dark:border-[#23282E]">
+                  <CardCoverImage src={pub.image_url} alt={pub.title} />
+                  <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/75 backdrop-blur-sm px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white border border-white/10">
+                    {renderCategoryIcon(pub.category, 'h-3 w-3 text-[#D4B46A]')}
+                    <span>{pub.category}</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span className="inline-flex items-center gap-1">
-                    <Eye className="h-3.5 w-3.5" />
-                    <span>{formatCount(leadPublication.views)}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Heart className="h-3.5 w-3.5" />
-                    <span>{formatCount(leadPublication.likes)}</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </section>
-      )}
 
-      {/* Publication Archive List (ScrollReveal animated on scroll) */}
-      {!loading && !errorMsg && listPublications.length > 0 && (
-        <section className="mt-4" aria-label="Daftar publikasi">
-          {showLeadStory && (
-            <h2 className="pt-4 pb-2 font-serif-editorial text-xl sm:text-2xl font-bold text-[#121417] dark:text-[#F8FAFC]">
-              Publikasi Lainnya
-            </h2>
-          )}
-          <div className="divide-y divide-[#E2E4E0] dark:divide-[#23282E]">
-            {listPublications.map((pub, idx) => (
-              <ScrollReveal key={pub.id} delay={Math.min(idx * 0.03, 0.15)}>
-                <article
-                  onClick={() => openPublication(pub.slug)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      openPublication(pub.slug);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  className="group flex items-start justify-between gap-4 sm:gap-6 py-5 sm:py-6 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F5234] dark:focus-visible:ring-[#D4B46A] rounded"
-                >
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#3F5234] dark:text-[#D4B46A]">
-                      {pub.category}
-                    </p>
-                    <h3 className="mt-1.5 font-serif-editorial text-lg sm:text-xl font-bold leading-snug text-[#121417] dark:text-[#F8FAFC] group-hover:text-[#3F5234] dark:group-hover:text-[#D4B46A] transition-colors">
-                      {pub.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-[#5A6068] dark:text-[#9CA3AF] leading-relaxed line-clamp-2">
-                      {pub.summary}
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
-                      <span className="font-medium text-[#272B30] dark:text-[#D5DBE3]">
-                        {pub.author}
-                      </span>
-                      <span aria-hidden="true">·</span>
+                {/* Card Body */}
+                <div className="flex-1 flex flex-col justify-between p-4 sm:p-5">
+                  <div>
+                    <div className="flex items-center gap-1.5 text-xs text-[#5A6068] dark:text-[#9CA3AF]">
+                      <Calendar className="h-3.5 w-3.5 shrink-0" />
                       <span>{formatDateIndonesian(pub.created_at)}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>{formatCount(pub.views)}</span>
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="inline-flex items-center gap-1">
-                        <Heart className="h-3.5 w-3.5" />
-                        <span>{formatCount(pub.likes)}</span>
-                      </span>
                     </div>
+
+                    <h2 className="mt-2 font-serif-editorial text-lg sm:text-xl font-bold leading-snug text-[#121417] dark:text-[#F8FAFC] group-hover:text-[#3F5234] dark:group-hover:text-[#D4B46A] transition-colors line-clamp-2">
+                      {pub.title}
+                    </h2>
+
+                    <p className="mt-2 text-xs sm:text-sm text-[#5A6068] dark:text-[#9CA3AF] leading-relaxed line-clamp-2">
+                      <span className="font-semibold text-[#272B30] dark:text-[#D5DBE3]">
+                        — {pub.author}
+                      </span>{' '}
+                      · {pub.summary}
+                    </p>
                   </div>
 
-                  <div className="w-28 h-20 sm:w-40 sm:h-28 shrink-0 overflow-hidden rounded-md border border-[#E2E4E0] dark:border-[#23282E]">
-                    <ThumbnailImage
-                      src={pub.image_url}
-                      alt={pub.title}
-                      className="transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+                  {/* Card Footer */}
+                  <div className="mt-4 pt-3.5 border-t border-[#E2E4E0] dark:border-[#23282E] flex items-center justify-between text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>{formatCount(pub.views)} dilihat</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Heart className="h-3.5 w-3.5" />
+                      <span>{formatCount(pub.likes)} suka</span>
+                    </span>
                   </div>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
+                </div>
+              </article>
+            </ScrollReveal>
+          ))}
         </section>
       )}
     </main>

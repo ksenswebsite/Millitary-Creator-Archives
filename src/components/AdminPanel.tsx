@@ -779,20 +779,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
       </section>
 
       {/* Management Tabs */}
-      <div className="mt-7 flex items-center justify-between gap-4 border-b border-[#E2E4E0] dark:border-[#23282E]">
-        <div className="flex items-center gap-6" role="tablist">
+      <div className="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#E2E4E0] dark:border-[#23282E] pb-3 sm:pb-0">
+        <div className="flex items-center gap-6 overflow-x-auto" role="tablist">
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === 'publications'}
             onClick={() => setActiveTab('publications')}
-            className={`pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 ${
+            className={`pb-2.5 sm:pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'publications'
                 ? 'border-[#3F5234] text-[#121417] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
                 : 'border-transparent text-[#5A6068] dark:text-[#9CA3AF] hover:text-[#121417] dark:hover:text-[#F1F3F5]'
             }`}
           >
-            <FileText className="h-4 w-4" />
+            <FileText className="h-4 w-4 shrink-0" />
             <span>Publikasi</span>
           </button>
           <button
@@ -800,34 +800,34 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             role="tab"
             aria-selected={activeTab === 'link-hub'}
             onClick={() => setActiveTab('link-hub')}
-            className={`pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 ${
+            className={`pb-2.5 sm:pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'link-hub'
                 ? 'border-[#3F5234] text-[#121417] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
                 : 'border-transparent text-[#5A6068] dark:text-[#9CA3AF] hover:text-[#121417] dark:hover:text-[#F1F3F5]'
             }`}
           >
-            <Link2 className="h-4 w-4" />
+            <Link2 className="h-4 w-4 shrink-0" />
             <span>Link Hub</span>
           </button>
         </div>
 
-        <div className="pb-2">
+        <div className="sm:pb-2 shrink-0">
           {activeTab === 'publications' ? (
             <button
               type="button"
               onClick={openCreatePub}
-              className="inline-flex h-9 items-center gap-1.5 px-3.5 rounded-md bg-[#3F5234] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full sm:w-auto inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 px-4 rounded-md bg-[#3F5234] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 shrink-0" />
               <span>Tambah Publikasi</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={openCreateLink}
-              className="inline-flex h-9 items-center gap-1.5 px-3.5 rounded-md bg-[#3F5234] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+              className="w-full sm:w-auto inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 px-4 rounded-md bg-[#3F5234] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-4 w-4 shrink-0" />
               <span>Tambah Tautan</span>
             </button>
           )}
@@ -1093,7 +1093,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             </form>
           )}
 
-          {/* Publications Table / List */}
+          {/* Publications Table / Mobile Cards */}
           {publications.length === 0 && !dataLoading ? (
             <div className="rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-10 text-center">
               <p className="text-sm text-[#5A6068] dark:text-[#9CA3AF]">
@@ -1101,101 +1101,186 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A]">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-[#E2E4E0] dark:border-[#23282E] bg-[#F7F7F5] dark:bg-[#0F1215] text-[11px] font-semibold uppercase tracking-wider text-[#5A6068] dark:text-[#9CA3AF]">
-                    <th className="py-3 px-4">Publikasi</th>
-                    <th className="py-3 px-4 whitespace-nowrap">Kategori</th>
-                    <th className="py-3 px-4 whitespace-nowrap">Status</th>
-                    <th className="py-3 px-4 text-right whitespace-nowrap">Dilihat</th>
-                    <th className="py-3 px-4 text-right whitespace-nowrap">Suka</th>
-                    <th className="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E2E4E0] dark:divide-[#23282E] text-sm">
-                  {publications.map((pub) => (
-                    <tr
-                      key={pub.id}
-                      className="hover:bg-[#FAFBF9] dark:hover:bg-[#161B20] transition-colors"
-                    >
-                      <td className="py-3.5 px-4 max-w-md">
-                        <p className="font-semibold text-[#121417] dark:text-[#F8FAFC] line-clamp-1">
+            <>
+              {/* Mobile / Tablet Card List */}
+              <div className="lg:hidden divide-y divide-[#E2E4E0] dark:divide-[#23282E] rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A]">
+                {publications.map((pub) => (
+                  <div key={pub.id} className="p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                          <span className="font-semibold text-[#3F5234] dark:text-[#D4B46A]">
+                            {pub.category}
+                          </span>
+                          <span aria-hidden="true" className="text-[#6B7280]">·</span>
+                          {pub.is_published ? (
+                            <span className="text-[#3F5234] dark:text-[#84A96C] font-medium">
+                              Terbit
+                            </span>
+                          ) : (
+                            <span className="text-[#6B7280] font-medium">Draf</span>
+                          )}
+                        </div>
+                        <h3 className="mt-1 text-sm font-semibold text-[#121417] dark:text-[#F8FAFC] leading-snug">
                           {pub.title}
-                        </p>
-                        <p className="mt-0.5 text-xs text-[#5A6068] dark:text-[#9CA3AF]">
+                        </h3>
+                        <p className="mt-1 text-xs text-[#5A6068] dark:text-[#9CA3AF]">
                           {pub.author} · {formatDateIndonesian(pub.created_at)}
                         </p>
-                      </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#3F5234] dark:text-[#D4B46A]">
-                        {pub.category}
-                      </td>
-                      <td className="py-3.5 px-4 whitespace-nowrap text-xs">
-                        {pub.is_published ? (
-                          <span className="text-[#3F5234] dark:text-[#84A96C] font-medium">
-                            Terbit
-                          </span>
-                        ) : (
-                          <span className="text-[#6B7280] font-medium">Draf</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 pt-2 border-t border-[#E2E4E0] dark:border-[#23282E]">
+                      <div className="flex items-center gap-4 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+                        <span className="inline-flex items-center gap-1">
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>{formatCount(pub.views)}</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Heart className="h-3.5 w-3.5" />
+                          <span>{formatCount(pub.likes)}</span>
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        {pub.is_published && (
+                          <button
+                            type="button"
+                            onClick={() => navigateTo(buildPublicationPath(pub.slug))}
+                            aria-label={`Lihat ${pub.title}`}
+                            className="inline-flex h-9 items-center gap-1.5 px-2.5 rounded border border-[#E2E4E0] dark:border-[#23282E] text-xs font-medium text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] cursor-pointer"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span>Lihat</span>
+                          </button>
                         )}
-                      </td>
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap tabular-nums text-xs text-[#272B30] dark:text-[#D5DBE3]">
-                        <span className="inline-flex items-center gap-1">
-                          <Eye className="h-3.5 w-3.5 text-[#6B7280]" />
-                          {formatCount(pub.views)}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap tabular-nums text-xs text-[#272B30] dark:text-[#D5DBE3]">
-                        <span className="inline-flex items-center gap-1">
-                          <Heart className="h-3.5 w-3.5 text-[#6B7280]" />
-                          {formatCount(pub.likes)}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-4 text-right whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1">
-                          {pub.is_published && (
+                        <button
+                          type="button"
+                          onClick={() => openEditPub(pub)}
+                          aria-label={`Edit ${pub.title}`}
+                          className="inline-flex h-9 items-center gap-1.5 px-2.5 rounded border border-[#E2E4E0] dark:border-[#23282E] text-xs font-medium text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] cursor-pointer"
+                        >
+                          <Edit3 className="h-3.5 w-3.5" />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDeleteTarget({
+                              type: 'publication',
+                              id: pub.id,
+                              title: pub.title,
+                              imagePath: pub.image_path,
+                            })
+                          }
+                          aria-label={`Hapus ${pub.title}`}
+                          className="inline-flex h-9 w-9 items-center justify-center rounded border border-red-300/70 dark:border-red-900/60 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden lg:block overflow-x-auto rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A]">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-[#E2E4E0] dark:border-[#23282E] bg-[#F7F7F5] dark:bg-[#0F1215] text-[11px] font-semibold uppercase tracking-wider text-[#5A6068] dark:text-[#9CA3AF]">
+                      <th className="py-3 px-4">Publikasi</th>
+                      <th className="py-3 px-4 whitespace-nowrap">Kategori</th>
+                      <th className="py-3 px-4 whitespace-nowrap">Status</th>
+                      <th className="py-3 px-4 text-right whitespace-nowrap">Dilihat</th>
+                      <th className="py-3 px-4 text-right whitespace-nowrap">Suka</th>
+                      <th className="py-3 px-4 text-right whitespace-nowrap">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E4E0] dark:divide-[#23282E] text-sm">
+                    {publications.map((pub) => (
+                      <tr
+                        key={pub.id}
+                        className="hover:bg-[#FAFBF9] dark:hover:bg-[#161B20] transition-colors"
+                      >
+                        <td className="py-3.5 px-4 min-w-[260px] max-w-md">
+                          <p className="font-semibold text-[#121417] dark:text-[#F8FAFC] line-clamp-1">
+                            {pub.title}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[#5A6068] dark:text-[#9CA3AF] whitespace-nowrap">
+                            {pub.author} · {formatDateIndonesian(pub.created_at)}
+                          </p>
+                        </td>
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#3F5234] dark:text-[#D4B46A]">
+                          {pub.category}
+                        </td>
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs">
+                          {pub.is_published ? (
+                            <span className="text-[#3F5234] dark:text-[#84A96C] font-medium">
+                              Terbit
+                            </span>
+                          ) : (
+                            <span className="text-[#6B7280] font-medium">Draf</span>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap tabular-nums text-xs text-[#272B30] dark:text-[#D5DBE3]">
+                          <span className="inline-flex items-center gap-1">
+                            <Eye className="h-3.5 w-3.5 text-[#6B7280]" />
+                            {formatCount(pub.views)}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap tabular-nums text-xs text-[#272B30] dark:text-[#D5DBE3]">
+                          <span className="inline-flex items-center gap-1">
+                            <Heart className="h-3.5 w-3.5 text-[#6B7280]" />
+                            {formatCount(pub.likes)}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1">
+                            {pub.is_published && (
+                              <button
+                                type="button"
+                                onClick={() => navigateTo(buildPublicationPath(pub.slug))}
+                                title="Buka halaman publikasi"
+                                aria-label={`Lihat ${pub.title}`}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded text-[#5A6068] hover:bg-[#E7E9E5] dark:text-[#9CA3AF] dark:hover:bg-[#1C2127] hover:text-[#121417] dark:hover:text-[#F1F3F5] cursor-pointer"
+                              >
+                                <Eye className="h-4 w-4" />
+                              </button>
+                            )}
                             <button
                               type="button"
-                              onClick={() => navigateTo(buildPublicationPath(pub.slug))}
-                              title="Buka halaman publikasi"
-                              aria-label={`Lihat ${pub.title}`}
+                              onClick={() => openEditPub(pub)}
+                              title="Edit publikasi"
+                              aria-label={`Edit ${pub.title}`}
                               className="inline-flex h-8 w-8 items-center justify-center rounded text-[#5A6068] hover:bg-[#E7E9E5] dark:text-[#9CA3AF] dark:hover:bg-[#1C2127] hover:text-[#121417] dark:hover:text-[#F1F3F5] cursor-pointer"
                             >
-                              <Eye className="h-4 w-4" />
+                              <Edit3 className="h-4 w-4" />
                             </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => openEditPub(pub)}
-                            title="Edit publikasi"
-                            aria-label={`Edit ${pub.title}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded text-[#5A6068] hover:bg-[#E7E9E5] dark:text-[#9CA3AF] dark:hover:bg-[#1C2127] hover:text-[#121417] dark:hover:text-[#F1F3F5] cursor-pointer"
-                          >
-                            <Edit3 className="h-4 w-4" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setDeleteTarget({
-                                type: 'publication',
-                                id: pub.id,
-                                title: pub.title,
-                                imagePath: pub.image_path,
-                              })
-                            }
-                            title="Hapus publikasi"
-                            aria-label={`Hapus ${pub.title}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setDeleteTarget({
+                                  type: 'publication',
+                                  id: pub.id,
+                                  title: pub.title,
+                                  imagePath: pub.image_path,
+                                })
+                              }
+                              title="Hapus publikasi"
+                              aria-label={`Hapus ${pub.title}`}
+                              className="inline-flex h-8 w-8 items-center justify-center rounded text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </section>
       )}

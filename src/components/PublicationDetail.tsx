@@ -11,7 +11,6 @@ import {
   Link2,
   Maximize2,
   RefreshCw,
-  Share2,
   X,
 } from 'lucide-react';
 import {
@@ -155,6 +154,10 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
     ? `https://wa.me/?text=${encodeURIComponent(`${publication.title}\n\n${shareUrl}`)}`
     : '#';
 
+  const facebookShareUrl = publication
+    ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`
+    : '#';
+
   const xShareUrl = publication
     ? `https://twitter.com/intent/tweet?text=${encodeURIComponent(
         publication.title
@@ -223,7 +226,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
 
   return (
     <main className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-      {/* Breadcrumb (Screenshot 3 style) */}
+      {/* Breadcrumb (DGI style) */}
       <nav
         aria-label="Breadcrumb"
         className="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-[#5A6068] dark:text-[#9CA3AF]"
@@ -265,98 +268,143 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
             {publication.summary}
           </p>
 
-          <div className="mt-6 border-t border-b border-[#E2E4E0] dark:border-[#23282E] py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-[#3F5234] dark:text-[#D4B46A]">
-                {publication.author}
-              </p>
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
-                <span>{formatDateTimeIndonesian(publication.created_at)}</span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1">
+          {/* Clean Author, Date, Metrics & DGI-style Share Strip */}
+          <div className="mt-6 border-t border-b border-[#E2E4E0] dark:border-[#23282E] py-4 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <p className="text-sm font-semibold text-[#3F5234] dark:text-[#D4B46A]">
+                  {publication.author}
+                </p>
+                <p className="mt-0.5 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+                  {formatDateTimeIndonesian(publication.created_at)}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-4 text-xs text-[#5A6068] dark:text-[#9CA3AF] tabular-nums">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Clock className="h-3.5 w-3.5" />
                   <span>{readMinutes} menit baca</span>
                 </span>
-                <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <Eye className="h-3.5 w-3.5" />
                   <span>{formatCount(publication.views)} dilihat</span>
                 </span>
               </div>
             </div>
 
-            {/* Share & Like Controls */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              {/* Bagikan (DGI Circular Official Brand Icons) */}
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs sm:text-sm font-medium text-[#5A6068] dark:text-[#9CA3AF] mr-0.5">
+                  Bagikan:
+                </span>
+
+                {/* WhatsApp */}
+                <a
+                  href={whatsappShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Bagikan ke WhatsApp"
+                  title="Bagikan ke WhatsApp"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-4.5 w-4.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422 0 .609.016.188.016.453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.031.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.109 1.156 1.031 2.141 1.344 2.453 1.5.313.156.5.125.688-.078.188-.203.797-.922 1-1.25.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.719-.172 1.422z" />
+                  </svg>
+                </a>
+
+                {/* Facebook */}
+                <a
+                  href={facebookShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Bagikan ke Facebook"
+                  title="Bagikan ke Facebook"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-90 transition-opacity"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-4.5 w-4.5"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.5 22v-8.25h2.77l.415-3.22H13.5V8.475c0-.932.259-1.568 1.595-1.568h1.705V4.027A22.7 22.7 0 0 0 14.316 3.9c-2.458 0-4.14 1.5-4.14 4.254v2.376H7.4v3.22h2.776V22h3.324z" />
+                  </svg>
+                </a>
+
+                {/* X (Twitter) */}
+                <a
+                  href={xShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Bagikan ke X"
+                  title="Bagikan ke X"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black text-white border border-black/10 dark:border-white/20 hover:opacity-85 transition-opacity"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+
+                {/* Copy Link */}
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  aria-label="Salin tautan publikasi"
+                  title="Salin tautan publikasi"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 bg-[#E2E4E0] text-[#121417] dark:bg-[#23282E] dark:text-[#F1F3F5] hover:opacity-85 transition-opacity cursor-pointer text-xs font-medium"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 text-[#3F5234] dark:text-[#D4B46A]" />
+                      <span>Tersalin</span>
+                    </>
+                  ) : (
+                    <Link2 className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+
+              {/* Like Toggle Button */}
               <button
                 type="button"
                 onClick={handleToggleLike}
                 disabled={likePending}
                 aria-pressed={liked}
-                className={`inline-flex items-center gap-2 h-10 px-3.5 rounded-md text-xs font-medium border transition-colors cursor-pointer tabular-nums ${
+                className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums shrink-0 ${
                   liked
                     ? 'bg-[#3F5234] text-white border-[#3F5234] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
                     : 'bg-white dark:bg-[#13171A] text-[#121417] dark:text-[#F1F3F5] border-[#E2E4E0] dark:border-[#23282E] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127]'
                 }`}
               >
-                <Heart className={`h-4 w-4 ${liked ? 'fill-current' : ''}`} />
+                <Heart className={`h-3.5 w-3.5 ${liked ? 'fill-current' : ''}`} />
                 <span>{liked ? 'Disukai' : 'Suka'}</span>
                 <span>({formatCount(publication.likes)})</span>
               </button>
-
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                title="Salin tautan publikasi"
-                className="inline-flex items-center gap-1.5 h-10 px-3 rounded-md text-xs font-medium border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-[#3F5234] dark:text-[#D4B46A]" />
-                    <span>Tersalin</span>
-                  </>
-                ) : (
-                  <>
-                    <Link2 className="h-3.5 w-3.5" />
-                    <span>Salin</span>
-                  </>
-                )}
-              </button>
-
-              <a
-                href={whatsappShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Bagikan ke WhatsApp"
-                title="Bagikan ke WhatsApp"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] transition-colors"
-              >
-                <Share2 className="h-4 w-4" />
-              </a>
-
-              <a
-                href={xShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Bagikan ke X"
-                title="Bagikan ke X"
-                className="inline-flex h-10 px-3 items-center justify-center rounded-md border border-[#E2E4E0] dark:border-[#23282E] bg-white dark:bg-[#13171A] text-xs font-semibold text-[#121417] dark:text-[#F1F3F5] hover:bg-[#EFEFEA] dark:hover:bg-[#1C2127] transition-colors"
-              >
-                X
-              </a>
             </div>
           </div>
         </header>
 
-        {/* Supporting Image (Screenshot 2 style) */}
+        {/* Supporting Image (Uncropped clean framing) */}
         {publication.image_url && !imageError && (
           <figure className="mt-7 max-w-3xl">
-            <div className="relative group overflow-hidden rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-[#E7E9E5] dark:bg-[#13171A]">
+            <div className="relative group overflow-hidden rounded-lg border border-[#E2E4E0] dark:border-[#23282E] bg-[#E7E9E5] dark:bg-[#0B0D0F]">
               <img
                 src={publication.image_url}
                 alt={publication.image_caption || publication.title}
                 referrerPolicy="no-referrer"
                 onError={() => setImageError(true)}
-                className="w-full max-h-[520px] object-cover"
+                className="w-full max-h-[560px] object-contain mx-auto"
               />
               <button
                 type="button"
