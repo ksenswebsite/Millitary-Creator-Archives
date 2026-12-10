@@ -8,7 +8,9 @@ MILITARY CREATOR ARCHIVES
   <strong>A CENTRALIZED HOME FOR MILITARY KNOWLEDGE, HISTORY & COMMUNITY</strong>
 </p><p align="center">
   <a href="https://millitary-creator-archives.vercel.app"><strong>VISIT WEBSITE</strong></a>
-</p>---
+</p>
+
+---
 
 <p align="center">
   <em>Preserving the Past. Sharing Knowledge. Connecting Creators.</em>
