@@ -26,13 +26,14 @@ From exploring military history to discovering educational content and following
 
 A growing collection of military-related publications, organized into dedicated categories.
 
-Category| Description
-<img src="https://api.iconify.design/lucide/file-text.svg?color=%231D4ED8" width="17"/> Artikel| Informative articles and discussions about military topics.
-<img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%230D9488" width="17"/> Materi| Educational content and learning resources.
-<img src="https://api.iconify.design/lucide/newspaper.svg?color=%23B91C1C" width="17"/> Berita| Military news, developments, and relevant information.
-<img src="https://api.iconify.design/lucide/archive.svg?color=%23B8860B" width="17"/> Arsip| Documented records and preserved publications.
-<img src="https://api.iconify.design/lucide/users.svg?color=%237C3AED" width="17"/> Berita Komunitas| Community announcements, activities, and updates.
-<img src="https://api.iconify.design/lucide/message-square.svg?color=%230D9488" width="17"/> Opini| Perspectives, thoughts, and editorial discussions.
+Available Categories:
+
+- <img src="https://api.iconify.design/lucide/file-text.svg?color=%231D4ED8" width="17" height="17" /> Artikel — Informative articles and discussions about military topics.
+- <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%230D9488" width="17" height="17" /> Materi — Educational content and learning resources.
+- <img src="https://api.iconify.design/lucide/newspaper.svg?color=%23B91C1C" width="17" height="17" /> Berita — Military news, developments, and relevant information.
+- <img src="https://api.iconify.design/lucide/archive.svg?color=%23B8860B" width="17" height="17" /> Arsip — Documented records and preserved publications.
+- <img src="https://api.iconify.design/lucide/users.svg?color=%237C3AED" width="17" height="17" /> Berita Komunitas — Community announcements, activities, and updates.
+- <img src="https://api.iconify.design/lucide/message-square.svg?color=%230D9488" width="17" height="17" /> Opini — Perspectives, thoughts, and editorial discussions.
 
 <img src="https://api.iconify.design/lucide/search.svg?color=%230D9488" width="20" height="20" /> 02. DISCOVER & SEARCH
 
@@ -60,7 +61,7 @@ Publication details include:
 
 Make valuable information easier to distribute beyond the platform.
 
-Share publications through:
+Supported sharing options:
 
 <p>
   <img src="https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
@@ -71,12 +72,11 @@ Share publications through:
 
 A centralized directory for discovering official Military Creator destinations and useful resources.
 
-Section| Purpose
-Community| Community access and related destinations.
-Channels| Official information and announcement channels.
-Social Media| Military Creator's social platforms.
-Resources| Useful references and external resources.
-Others| Additional links and destinations.
+- Community — Community access and related destinations.
+- Channels — Official information and announcement channels.
+- Social Media — Military Creator's social platforms.
+- Resources — Useful references and external resources.
+- Others — Additional links and destinations.
 
 Each entry can provide a title, description, icon, and direct destination link.
 
@@ -84,7 +84,7 @@ Each entry can provide a title, description, icon, and direct destination link.
 
 A dedicated content management area for maintaining publications and community resources.
 
-Administrators can:
+Administrative capabilities:
 
 - Create, edit, and delete publications.
 - Manage publication categories and authors.
