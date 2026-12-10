@@ -25,6 +25,12 @@
       content="Pusat arsip dan konten resmi komunitas Military Creator seputar dunia militer, sejarah militer, peralatan, dan taktik."
     />
     <meta name="twitter:image" content="/assets/aistudio/IMG-20261129-WA0194_e5223e19.jpg" />
+    <meta name="theme-color" content="#0B0D0F" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MC Archives" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/jpeg" href="/assets/aistudio/IMG-20261129-WA0194_e5223e19.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,10 +42,13 @@
       (function () {
         try {
           var saved = localStorage.getItem('mc_theme');
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
           if (saved === 'light') {
             document.documentElement.classList.remove('dark');
+            if (themeMeta) themeMeta.setAttribute('content', '#F2F3EF');
           } else {
             document.documentElement.classList.add('dark');
+            if (themeMeta) themeMeta.setAttribute('content', '#0B0D0F');
           }
         } catch (e) {
           document.documentElement.classList.add('dark');

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandLogo } from './MotionAndBrand';
+import { PWAInstallButton } from './PWAInstallButton';
 import { navigateTo } from '../lib/routing';
 import type { ThemeMode } from '../lib/storage';
 
@@ -105,8 +106,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </nav>
 
-          {/* Zone 3: Theme Toggle + Mobile Menu Button with icon transition animations */}
+          {/* Zone 3: Theme Toggle + Optional Install Button + Mobile Menu Button */}
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton variant="header" />
             <motion.button
               type="button"
               whileTap={{ scale: 0.9 }}
@@ -228,6 +230,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   Panel Admin
                 </button>
+                <PWAInstallButton
+                  variant="drawer"
+                  onActionDone={() => setMobileMenuOpen(false)}
+                />
               </nav>
             </motion.div>
           )}

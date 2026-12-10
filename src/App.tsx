@@ -5,6 +5,7 @@ import { Footer } from './components/Footer';
 import { LinkHubView } from './components/LinkHubView';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PublicationDetail } from './components/PublicationDetail';
 import { PublicationFeed } from './components/PublicationFeed';
 import {
@@ -45,13 +46,17 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Sync theme class on <html>
+  // Sync theme class on <html> and browser theme-color meta tag
   useEffect(() => {
     const root = document.documentElement;
     if (theme === 'dark') {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', theme === 'dark' ? '#0B0D0F' : '#F2F3EF');
     }
     setStoredTheme(theme);
   }, [theme]);
@@ -203,6 +208,8 @@ export default function App() {
           onSelectCategory={setSelectedCategory}
         />
       </div>
+
+      <OfflineIndicator />
     </MotionConfig>
   );
 }
