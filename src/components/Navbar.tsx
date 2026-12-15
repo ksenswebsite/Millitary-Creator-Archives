@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   const navLinkClass = (active: boolean) =>
-    `text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 ${
+    `text-sm font-medium whitespace-nowrap shrink-0 transition-colors py-1 border-b-2 ${
       active
         ? 'border-[#275D38] text-[#111418] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
         : 'border-transparent text-[#475569] hover:text-[#111418] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5]'
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#275D38] dark:focus-visible:ring-[#D4B46A] rounded"
           >
             <BrandLogo className="w-7 h-7 shrink-0" />
-            <span className="text-[15px] sm:text-base font-bold tracking-tight text-[#111418] dark:text-[#F8FAFC]">
+            <span className="text-base sm:text-[17px] font-bold tracking-tight text-[#111418] dark:text-[#F8FAFC]">
               MC – Military Creator
             </span>
           </button>
@@ -200,7 +200,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNav('/', true)}
-                  className={`w-full text-left px-3 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                     currentView === 'home' || currentView === 'detail'
                       ? 'bg-[#F1F5F9] text-[#275D38] dark:bg-[#13171A] dark:text-[#D4B46A]'
                       : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
@@ -211,7 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNav('/link-hub')}
-                  className={`w-full text-left px-3 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                     currentView === 'link-hub'
                       ? 'bg-[#F1F5F9] text-[#275D38] dark:bg-[#13171A] dark:text-[#D4B46A]'
                       : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
@@ -222,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNav('/admin')}
-                  className={`w-full text-left px-3 py-2.5 rounded-md text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                     currentView === 'admin'
                       ? 'bg-[#F1F5F9] text-[#275D38] dark:bg-[#13171A] dark:text-[#D4B46A]'
                       : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'

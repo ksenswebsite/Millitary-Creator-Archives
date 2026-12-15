@@ -78,13 +78,13 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
   return (
     <main className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
       <section className="border-b border-[#E2E8F0] dark:border-[#23282E] pb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-[#275D38] dark:text-[#D4B46A]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#275D38] dark:text-[#D4B46A]">
           Direktori Resmi Komunitas
         </p>
-        <h1 className="mt-2 font-serif-editorial text-2xl sm:text-3xl font-bold tracking-tight text-[#111418] dark:text-[#F8FAFC]">
+        <h1 className="mt-2 font-serif-editorial text-[26px] sm:text-[32px] font-bold tracking-tight text-[#111418] dark:text-[#F8FAFC]">
           Link Hub Military Creator
         </h1>
-        <p className="mt-2 text-[13px] sm:text-sm text-[#475569] dark:text-[#9CA3AF] leading-relaxed max-w-2xl">
+        <p className="mt-2 text-sm sm:text-[15px] text-[#475569] dark:text-[#9CA3AF] leading-relaxed max-w-2xl">
           Kumpulan tautan resmi grup diskusi, saluran informasi, media sosial, serta
           sumber daya komunitas Military Creator.
         </p>
@@ -126,10 +126,10 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
       {!loading && !errorMsg && groupedLinks.length === 0 && (
         <section className="mt-10 rounded-lg border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-6 py-12 text-center shadow-2xs dark:shadow-none">
           <Link2 className="mx-auto h-8 w-8 text-[#64748B] dark:text-[#6B7280]" />
-          <h2 className="mt-3 text-sm sm:text-base font-semibold text-[#111418] dark:text-[#F8FAFC]">
+          <h2 className="mt-3 text-base font-semibold text-[#111418] dark:text-[#F8FAFC]">
             Belum ada tautan terdaftar
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#475569] dark:text-[#9CA3AF]">
+          <p className="mt-1 text-sm text-[#475569] dark:text-[#9CA3AF]">
             Tautan resmi komunitas akan tampil di halaman ini setelah ditambahkan oleh admin.
           </p>
         </section>
@@ -139,7 +139,7 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
         <div className="mt-7 space-y-9">
           {groupedLinks.map((group) => (
             <section key={group.category}>
-              <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[#475569] dark:text-[#9CA3AF] mb-3.5">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#9CA3AF] mb-3.5">
                 {group.category}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -156,15 +156,15 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
                           {renderLinkIcon(item.icon, 'h-4 w-4')}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-sm font-semibold text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors truncate">
+                          <h3 className="text-[15px] font-semibold text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors truncate">
                             {item.title}
                           </h3>
                           {item.description && (
-                            <p className="mt-1 text-xs sm:text-[13px] text-[#475569] dark:text-[#9CA3AF] line-clamp-2 leading-relaxed">
+                            <p className="mt-1 text-[13px] sm:text-sm text-[#475569] dark:text-[#9CA3AF] line-clamp-2 leading-relaxed">
                               {item.description}
                             </p>
                           )}
-                          <p className="mt-1.5 text-[11px] text-[#64748B] dark:text-[#6B7280] truncate">
+                          <p className="mt-1.5 text-xs text-[#64748B] dark:text-[#6B7280] truncate">
                             {extractHostname(item.url)}
                           </p>
                         </div>
