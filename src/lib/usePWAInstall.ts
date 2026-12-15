@@ -23,8 +23,12 @@ if (typeof window !== 'undefined') {
 
 function checkIsStandalone(): boolean {
   if (typeof window === 'undefined') return false;
+  const standaloneMedia =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(display-mode: standalone)').matches
+      : false;
   return (
-    window.matchMedia('(display-mode: standalone)').matches ||
+    standaloneMedia ||
     (window.navigator as unknown as { standalone?: boolean }).standalone === true
   );
 }
@@ -59,7 +63,10 @@ export function usePWAInstall() {
       setDeferredPrompt(null);
     };
 
-    const mediaQuery = window.matchMedia('(display-mode: standalone)');
+    const mediaQuery =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(display-mode: standalone)')
+        : null;
     const handleDisplayModeChange = (e: MediaQueryListEvent) => {
       if (e.matches) {
         setIsInstalled(true);
@@ -67,14 +74,14 @@ export function usePWAInstall() {
     };
 
     window.addEventListener('appinstalled', handleAppInstalled);
-    if (typeof mediaQuery.addEventListener === 'function') {
+    if (mediaQuery && typeof mediaQuery.addEventListener === 'function') {
       mediaQuery.addEventListener('change', handleDisplayModeChange);
     }
 
     return () => {
       promptSubscribers.delete(subscriber);
       window.removeEventListener('appinstalled', handleAppInstalled);
-      if (typeof mediaQuery.removeEventListener === 'function') {
+      if (mediaQuery && typeof mediaQuery.removeEventListener === 'function') {
         mediaQuery.removeEventListener('change', handleDisplayModeChange);
       }
     };
