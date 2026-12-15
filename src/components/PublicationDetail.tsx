@@ -306,9 +306,9 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col items-start gap-3 pt-1">
+            <div className="flex flex-col items-start gap-3.5 pt-1">
               {/* Bagikan ke (Circular Official Brand Icons) */}
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span className="text-xs font-medium text-[#475569] dark:text-[#9CA3AF] mr-0.5">
                   Bagikan ke:
                 </span>
@@ -320,12 +320,12 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   rel="noopener noreferrer"
                   aria-label="Bagikan ke WhatsApp"
                   title="Bagikan ke WhatsApp"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white hover:opacity-90 transition-opacity"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="h-4 w-4"
+                    className="h-5 w-5"
                     aria-hidden="true"
                   >
                     <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.328-5.109-4.453-5.266-4.656-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422 0 .609.016.188.016.453-.078.703.531.266.641.891 2.188.969 2.344.078.156.125.344.031.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.109 1.156 1.031 2.141 1.344 2.453 1.5.313.156.5.125.688-.078.188-.203.797-.922 1-1.25.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.719-.172 1.422z" />
@@ -339,12 +339,12 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   rel="noopener noreferrer"
                   aria-label="Bagikan ke Facebook"
                   title="Bagikan ke Facebook"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-90 transition-opacity"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1877F2] text-white hover:opacity-90 transition-opacity"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="h-4 w-4"
+                    className="h-5 w-5"
                     aria-hidden="true"
                   >
                     <path d="M13.5 22v-8.25h2.77l.415-3.22H13.5V8.475c0-.932.259-1.568 1.595-1.568h1.705V4.027A22.7 22.7 0 0 0 14.316 3.9c-2.458 0-4.14 1.5-4.14 4.254v2.376H7.4v3.22h2.776V22h3.324z" />
@@ -358,12 +358,12 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   rel="noopener noreferrer"
                   aria-label="Bagikan ke X"
                   title="Bagikan ke X"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black text-white border border-black/10 dark:border-white/20 hover:opacity-85 transition-opacity"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black text-white border border-black/10 dark:border-white/20 hover:opacity-85 transition-opacity"
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="currentColor"
-                    className="h-3.5 w-3.5"
+                    className="h-4 w-4"
                     aria-hidden="true"
                   >
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -376,15 +376,15 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   onClick={handleCopyLink}
                   aria-label="Salin tautan publikasi"
                   title="Salin tautan publikasi"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 bg-white border border-[#E2E8F0] text-[#111418] hover:bg-[#F1F5F9] dark:bg-[#23282E] dark:border-transparent dark:text-[#F1F3F5] dark:hover:opacity-85 transition-colors cursor-pointer text-xs font-medium shadow-2xs dark:shadow-none"
+                  className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-full px-3 bg-white border border-[#E2E8F0] text-[#111418] hover:bg-[#F1F5F9] dark:bg-[#23282E] dark:border-transparent dark:text-[#F1F3F5] dark:hover:opacity-85 transition-colors cursor-pointer text-xs font-medium shadow-2xs dark:shadow-none"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#275D38] dark:text-[#D4B46A]" />
+                      <Check className="h-4 w-4 text-[#275D38] dark:text-[#D4B46A]" />
                       <span>Tersalin</span>
                     </>
                   ) : (
-                    <Link2 className="h-3.5 w-3.5" />
+                    <Link2 className="h-4 w-4" />
                   )}
                 </button>
               </div>
@@ -395,7 +395,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                 onClick={handleToggleLike}
                 disabled={likePending}
                 aria-pressed={liked}
-                className={`inline-flex items-center gap-2 h-8 px-3.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums shrink-0 ${
+                className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums shrink-0 ${
                   liked
                     ? 'bg-[#275D38] text-white border-[#275D38] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
                     : 'bg-white dark:bg-[#13171A] text-[#111418] dark:text-[#F1F3F5] border-[#E2E8F0] dark:border-[#23282E] hover:bg-[#F1F5F9] dark:hover:bg-[#1C2127] shadow-2xs dark:shadow-none'
@@ -441,6 +441,21 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
         <div className="mt-6 max-w-3xl">
           <WhatsAppMarkdown content={publication.content} />
         </div>
+
+        {/* Back to All News / Publications */}
+        <div className="mt-8 max-w-3xl">
+          <button
+            type="button"
+            onClick={() => {
+              onResetHome?.();
+              navigateTo('/');
+            }}
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <span>Semua berita</span>
+          </button>
+        </div>
       </article>
 
       {/* Lightbox Modal */}
@@ -472,7 +487,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
 
       {/* Related Publications ("Baca juga" - 5 items with same category) */}
       {relatedPublications.length > 0 && (
-        <section className="mt-12 border-t border-[#E2E8F0] dark:border-[#23282E] pt-7 max-w-3xl">
+        <section className="mt-8 border-t border-[#E2E8F0] dark:border-[#23282E] pt-7 max-w-3xl">
           <h2 className="font-serif-editorial text-xl sm:text-[22px] font-bold text-[#111418] dark:text-[#F8FAFC]">
             Baca juga
           </h2>
