@@ -7,7 +7,7 @@ import { navigateTo } from '../lib/routing';
 import type { ThemeMode } from '../lib/storage';
 
 interface NavbarProps {
-  currentView: 'home' | 'detail' | 'link-hub' | 'admin';
+  currentView: 'home' | 'publications' | 'about' | 'detail' | 'link-hub' | 'admin';
   theme: ThemeMode;
   onToggleTheme: () => void;
   onResetHome?: () => void;
@@ -81,14 +81,28 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden md:flex items-center gap-7"
+            className="hidden md:flex items-center gap-6"
           >
             <button
               type="button"
               onClick={() => handleNav('/', true)}
-              className={`${navLinkClass(currentView === 'home' || currentView === 'detail')} cursor-pointer`}
+              className={`${navLinkClass(currentView === 'home')} cursor-pointer`}
+            >
+              Beranda
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('/publikasi', true)}
+              className={`${navLinkClass(currentView === 'publications' || currentView === 'detail')} cursor-pointer`}
             >
               Publikasi
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNav('/tentang')}
+              className={`${navLinkClass(currentView === 'about')} cursor-pointer`}
+            >
+              Tentang
             </button>
             <button
               type="button"
@@ -201,12 +215,34 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={() => handleNav('/', true)}
                   className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
-                    currentView === 'home' || currentView === 'detail'
+                    currentView === 'home'
+                      ? 'bg-[#F1F5F9] text-[#275D38] dark:bg-[#13171A] dark:text-[#D4B46A]'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
+                  }`}
+                >
+                  Beranda
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('/publikasi', true)}
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                    currentView === 'publications' || currentView === 'detail'
                       ? 'bg-[#F1F5F9] text-[#275D38] dark:bg-[#13171A] dark:text-[#D4B46A]'
                       : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
                   }`}
                 >
                   Publikasi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleNav('/tentang')}
+                  className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                    currentView === 'about'
+                      ? 'bg-[#F1F5F9] text-[#275D38] dark:bg-[#13171A] dark:text-[#D4B46A]'
+                      : 'text-[#475569] hover:bg-[#F8FAFC] dark:text-[#9CA3AF] dark:hover:bg-[#13171A]/60'
+                  }`}
+                >
+                  Tentang
                 </button>
                 <button
                   type="button"

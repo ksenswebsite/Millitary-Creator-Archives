@@ -40,6 +40,20 @@ async function startServer() {
         middlewareMode: true,
         hmr: false,
       },
+      plugins: [
+        {
+          name: 'disable-hmr-client-ws',
+          enforce: 'post',
+          transform(code, id) {
+            if (id.replace(/\\/g, '/').endsWith('/vite/dist/client/client.mjs')) {
+              return code.replace(
+                /const transport = normalizeModuleRunnerTransport\(\(\(\) => \{[\s\S]*?\}\)\(\)\);/,
+                'const transport = normalizeModuleRunnerTransport({ async connect() {}, async disconnect() {}, send() {} });'
+              );
+            }
+          },
+        },
+      ],
       appType: 'custom',
     });
     app.use(vite.middlewares);

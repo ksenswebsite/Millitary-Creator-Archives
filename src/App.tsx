@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AboutView } from './components/AboutView';
 import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
+import { HomeView } from './components/HomeView';
 import { LinkHubView } from './components/LinkHubView';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
@@ -135,7 +137,11 @@ export default function App() {
       ? 'Memuat LinkHub'
       : route.view === 'detail'
         ? 'Memuat Konten'
-        : 'Memuat Arsip';
+        : route.view === 'about'
+          ? 'Memuat Tentang'
+          : route.view === 'publications'
+            ? 'Memuat Arsip'
+            : 'Memuat Beranda';
 
   const pageKey =
     route.view === 'detail' ? `detail-${route.slug}` : route.view;
@@ -164,6 +170,16 @@ export default function App() {
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             >
               {route.view === 'home' && (
+                <HomeView
+                  publications={publications}
+                  loading={pubsLoading}
+                  errorMsg={pubsError}
+                  onRetry={loadPublications}
+                  onResetFilters={handleResetHome}
+                />
+              )}
+
+              {route.view === 'publications' && (
                 <PublicationFeed
                   publications={publications}
                   loading={pubsLoading}
@@ -175,6 +191,8 @@ export default function App() {
                   onRetry={loadPublications}
                 />
               )}
+
+              {route.view === 'about' && <AboutView />}
 
               {route.view === 'detail' && (
                 <PublicationDetail
@@ -205,10 +223,7 @@ export default function App() {
           </AnimatePresence>
         </div>
 
-        <Footer
-          onResetHome={handleResetHome}
-          onSelectCategory={setSelectedCategory}
-        />
+        <Footer onResetHome={handleResetHome} />
       </div>
 
       <OfflineIndicator />

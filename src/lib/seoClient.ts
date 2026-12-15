@@ -39,7 +39,9 @@ function upsertJsonLd(data: unknown) {
   script.textContent = JSON.stringify(data);
 }
 
-export function applyDefaultSeo(view: 'home' | 'link-hub' | 'admin') {
+export function applyDefaultSeo(
+  view: 'home' | 'publications' | 'about' | 'link-hub' | 'admin'
+) {
   if (typeof window === 'undefined') return;
   const origin = window.location.origin;
   const defaultImage = `${origin}${DEFAULT_IMAGE_PATH}`;
@@ -47,14 +49,20 @@ export function applyDefaultSeo(view: 'home' | 'link-hub' | 'admin') {
   const title =
     view === 'link-hub'
       ? 'Link Hub Resmi | MC – Military Creator'
-      : view === 'admin'
-        ? 'Panel Admin | MC – Military Creator'
-        : DEFAULT_TITLE;
+      : view === 'publications'
+        ? 'Daftar Publikasi & Arsip | MC – Military Creator'
+        : view === 'about'
+          ? 'Tentang Komunitas | MC – Military Creator'
+          : view === 'admin'
+            ? 'Panel Admin | MC – Military Creator'
+            : DEFAULT_TITLE;
 
   const description =
     view === 'link-hub'
       ? 'Kumpulan tautan resmi grup diskusi, saluran informasi, media sosial, dan sumber daya komunitas Military Creator.'
-      : DEFAULT_DESCRIPTION;
+      : view === 'about'
+        ? 'Mengenal lebih dekat komunitas MC – Military Creator, visi, misi, serta fokus arsip, edukasi, dan informasi militer.'
+        : DEFAULT_DESCRIPTION;
 
   const canonical = `${origin}${window.location.pathname}`;
 

@@ -247,7 +247,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
           type="button"
           onClick={() => {
             onResetHome?.();
-            navigateTo('/');
+            navigateTo('/publikasi');
           }}
           className="hover:text-[#111418] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
         >
@@ -259,7 +259,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
           onClick={() => {
             onResetHome?.();
             onSelectCategory?.(publication.category);
-            navigateTo('/');
+            navigateTo('/publikasi');
           }}
           className="text-[#111418] dark:text-[#E2E6EC] font-medium hover:text-[#275D38] dark:hover:text-[#D4B46A] transition-colors cursor-pointer"
         >
@@ -448,7 +448,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
             type="button"
             onClick={() => {
               onResetHome?.();
-              navigateTo('/');
+              navigateTo('/publikasi');
             }}
             className="group inline-flex items-center gap-2 text-sm font-semibold text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity cursor-pointer"
           >

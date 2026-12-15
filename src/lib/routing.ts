@@ -2,6 +2,8 @@ import { slugify } from './validation';
 
 export type AppRoute =
   | { view: 'home' }
+  | { view: 'publications' }
+  | { view: 'about' }
   | { view: 'detail'; slug: string }
   | { view: 'link-hub' }
   | { view: 'admin' };
@@ -32,7 +34,7 @@ export function parseCurrentRoute(): AppRoute {
     if (cleaned) {
       return { view: 'detail', slug: cleaned };
     }
-    return { view: 'home' };
+    return { view: 'publications' };
   }
 
   // Also support root /?=slug just in case
@@ -42,6 +44,14 @@ export function parseCurrentRoute(): AppRoute {
     if (cleaned) {
       return { view: 'detail', slug: cleaned };
     }
+  }
+
+  if (pathname === '/publikasi') {
+    return { view: 'publications' };
+  }
+
+  if (pathname === '/tentang') {
+    return { view: 'about' };
   }
 
   if (pathname === '/link-hub' || pathname === '/links') {
