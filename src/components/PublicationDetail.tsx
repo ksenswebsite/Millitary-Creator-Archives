@@ -453,7 +453,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
             className="group inline-flex items-center gap-2 text-sm font-semibold text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
-            <span>Semua berita</span>
+            <span>Semua konten</span>
           </button>
         </div>
       </article>
