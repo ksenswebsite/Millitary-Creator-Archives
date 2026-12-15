@@ -184,6 +184,8 @@ export default function App() {
                   errorMsg={pubsError}
                   onRetry={loadPublications}
                   onUpdateLocalCounts={handleUpdateLocalCounts}
+                  onResetHome={handleResetHome}
+                  onSelectCategory={setSelectedCategory}
                 />
               )}
 

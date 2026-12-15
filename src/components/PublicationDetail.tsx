@@ -36,7 +36,7 @@ import {
 } from '../lib/storage';
 import { formatSupabaseError } from '../lib/supabase';
 import { applyPublicationSeo } from '../lib/seoClient';
-import type { Publication } from '../types/database';
+import type { FilterCategory, Publication } from '../types/database';
 import { ScrollReveal } from './MotionAndBrand';
 import { WhatsAppMarkdown } from './WhatsAppMarkdown';
 
@@ -47,6 +47,8 @@ interface PublicationDetailProps {
   errorMsg: string | null;
   onRetry: () => void;
   onUpdateLocalCounts: (id: string, fields: Partial<Pick<Publication, 'views' | 'likes'>>) => void;
+  onResetHome?: () => void;
+  onSelectCategory?: (category: FilterCategory) => void;
 }
 
 export const PublicationDetail: React.FC<PublicationDetailProps> = ({
@@ -56,6 +58,8 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
   errorMsg,
   onRetry,
   onUpdateLocalCounts,
+  onResetHome,
+  onSelectCategory,
 }) => {
   const [copied, setCopied] = useState(false);
   const [likePending, setLikePending] = useState(false);
@@ -229,7 +233,10 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
       >
         <button
           type="button"
-          onClick={() => navigateTo('/')}
+          onClick={() => {
+            onResetHome?.();
+            navigateTo('/');
+          }}
           className="inline-flex items-center gap-1 hover:text-[#111418] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
         >
           <Home className="h-3 w-3" />
@@ -238,15 +245,26 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
         <ChevronRight className="h-3 w-3 opacity-60" />
         <button
           type="button"
-          onClick={() => navigateTo('/')}
+          onClick={() => {
+            onResetHome?.();
+            navigateTo('/');
+          }}
           className="hover:text-[#111418] dark:hover:text-[#F1F3F5] transition-colors cursor-pointer"
+        >
+          Konten
+        </button>
+        <ChevronRight className="h-3 w-3 opacity-60" />
+        <button
+          type="button"
+          onClick={() => {
+            onResetHome?.();
+            onSelectCategory?.(publication.category);
+            navigateTo('/');
+          }}
+          className="text-[#111418] dark:text-[#E2E6EC] font-medium hover:text-[#275D38] dark:hover:text-[#D4B46A] transition-colors cursor-pointer"
         >
           {publication.category}
         </button>
-        <ChevronRight className="h-3 w-3 opacity-60" />
-        <span className="truncate max-w-[180px] sm:max-w-xs text-[#111418] dark:text-[#E2E6EC] font-medium">
-          {publication.title}
-        </span>
       </nav>
 
       {/* Article Header */}
@@ -256,7 +274,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
             {publication.category}
           </p>
 
-          <h1 className="mt-2 font-serif-editorial text-[26px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.22] tracking-tight text-[#111418] dark:text-[#F8FAFC] text-balance">
+          <h1 className="mt-2 font-serif-editorial text-[30px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.2] tracking-tight text-[#111418] dark:text-[#F8FAFC] text-balance">
             {publication.title}
           </h1>
 

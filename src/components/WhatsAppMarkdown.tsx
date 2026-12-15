@@ -87,7 +87,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
       );
     } else if (token.startsWith('_') && token.endsWith('_') && token.length > 2) {
       nodes.push(
-        <em key={key} className="italic">
+        <em key={key} className="md-italic">
           {renderInline(token.slice(1, -1), `${key}-i`)}
         </em>
       );
@@ -220,7 +220,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-5 rounded-lg border border-[#E2E8F0] border-l-4 border-l-[#275D38] dark:border-[#23282E] dark:border-l-[#D4B46A] bg-white dark:bg-[#13171A] px-4 py-3.5 font-serif-editorial italic text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#1E293B] dark:text-[#D5DBE3] shadow-2xs dark:shadow-none"
+          className="my-5 rounded-lg border border-[#E2E8F0] border-l-4 border-l-[#275D38] dark:border-[#23282E] dark:border-l-[#D4B46A] bg-white dark:bg-[#13171A] px-4 py-3.5 font-serif-editorial text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#1E293B] dark:text-[#D5DBE3] shadow-2xs dark:shadow-none"
         >
           {quoteLines.map((qLine, qIdx) => (
             <p key={qIdx} className={qIdx > 0 ? 'mt-2' : ''}>
