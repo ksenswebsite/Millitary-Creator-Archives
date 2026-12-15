@@ -68,7 +68,7 @@ const CardCoverImage: React.FC<{
   if (!src || failed) {
     return (
       <div
-        className="flex h-full w-full items-center justify-center bg-[#E8EAE4] dark:bg-[#161B20] text-[#4E555E] dark:text-[#6B7280]"
+        className="flex h-full w-full items-center justify-center bg-[#F1F5F9] dark:bg-[#161B20] text-[#64748B] dark:text-[#6B7280]"
         aria-hidden="true"
       >
         <FileText className="h-8 w-8 opacity-50" />
@@ -141,48 +141,48 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-      {/* Intro Box (Reference 1 Style) */}
-      <section className="rounded-xl border border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 sm:p-7 shadow-[0_1px_3px_rgba(17,20,24,0.04)] dark:shadow-none">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4E555E] dark:text-[#9CA3AF]">
+      {/* Intro Box */}
+      <section className="rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 sm:p-6 shadow-2xs dark:shadow-none">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-[#9CA3AF]">
           MC Center
         </p>
         <div className="mt-2 flex items-center gap-2.5">
-          <BookOpen className="h-5 w-5 text-[#334728] dark:text-[#D4B46A] shrink-0" />
-          <h1 className="text-base sm:text-lg font-bold uppercase tracking-wide text-[#111418] dark:text-[#F8FAFC]">
+          <BookOpen className="h-4.5 w-4.5 text-[#275D38] dark:text-[#D4B46A] shrink-0" />
+          <h1 className="text-[15px] sm:text-base font-bold uppercase tracking-wide text-[#111418] dark:text-[#F8FAFC]">
             Pusat Arsip Military Creator
           </h1>
         </div>
-        <p className="mt-2.5 text-sm sm:text-[15px] text-[#3B424A] dark:text-[#B0B7C0] leading-relaxed max-w-3xl">
+        <p className="mt-2 text-[13px] sm:text-sm text-[#475569] dark:text-[#B0B7C0] leading-relaxed max-w-3xl">
           Pusat arsip, materi, artikel, berita, dan opini resmi komunitas Military
           Creator. Gunakan panel pencarian atau filter kategori di bawah ini untuk
           menemukan dokumen dengan cepat.
         </p>
       </section>
 
-      {/* Search Panel (Reference 1 Style) */}
+      {/* Search Panel */}
       <section aria-label="Pencarian dokumen">
         <label
           htmlFor="archive-search"
-          className="block text-[11px] font-semibold uppercase tracking-widest text-[#4E555E] dark:text-[#9CA3AF] mb-2.5"
+          className="block text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-[#9CA3AF] mb-2"
         >
           Pencarian Dokumen
         </label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4E555E] dark:text-[#9CA3AF]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#64748B] dark:text-[#9CA3AF]" />
           <input
             id="archive-search"
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Cari judul atau isi dokumen..."
-            className="w-full h-11 rounded-lg border border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#13171A] pl-10 pr-10 text-sm text-[#111418] dark:text-[#F1F3F5] placeholder:text-[#5E6670] dark:placeholder:text-[#6B7280] shadow-[0_1px_2px_rgba(17,20,24,0.03)] dark:shadow-none focus:outline-none focus:ring-2 focus:ring-[#334728] dark:focus:ring-[#D4B46A]"
+            className="w-full h-10 rounded-lg border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] pl-10 pr-10 text-xs sm:text-sm text-[#111418] dark:text-[#F1F3F5] placeholder:text-[#64748B] dark:placeholder:text-[#6B7280] shadow-2xs dark:shadow-none focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Hapus pencarian"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#4E555E] hover:text-[#111418] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5] cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[#475569] hover:text-[#111418] dark:text-[#9CA3AF] dark:hover:text-[#F1F3F5] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -190,9 +190,9 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
         </div>
       </section>
 
-      {/* Category Filter Bar (Reference 1 Style) */}
+      {/* Category Filter Bar */}
       <section aria-label="Saring kategori">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4E555E] dark:text-[#9CA3AF] mb-2.5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-[#9CA3AF] mb-2">
           Saring Kategori
         </p>
         <div
@@ -209,27 +209,27 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectCategory(category)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wide whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold uppercase tracking-wide whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
                   active
-                    ? 'bg-[#334728] text-white border-[#334728] shadow-xs dark:shadow-none dark:bg-[#1C2127] dark:text-[#F8FAFC] dark:border-[#D4B46A]'
-                    : 'bg-white dark:bg-[#13171A] text-[#3B424A] dark:text-[#9CA3AF] border-[#D4D7D0] dark:border-[#23282E] hover:text-[#111418] dark:hover:text-[#F1F3F5] hover:border-[#9CA498] hover:bg-[#FAFBF9] dark:hover:bg-[#13171A] dark:hover:border-[#343B44]'
+                    ? 'bg-[#275D38] text-white border-[#275D38] shadow-xs dark:shadow-none dark:bg-[#1C2127] dark:text-[#F8FAFC] dark:border-[#D4B46A]'
+                    : 'bg-white dark:bg-[#13171A] text-[#334155] dark:text-[#9CA3AF] border-[#E2E8F0] dark:border-[#23282E] hover:text-[#111418] dark:hover:text-[#F1F3F5] hover:border-[#94A3B8] hover:bg-[#F8FAFC] dark:hover:bg-[#13171A] dark:hover:border-[#343B44]'
                 }`}
               >
                 <span
                   className={
                     active
                       ? 'text-white dark:text-[#D4B46A]'
-                      : 'text-[#4E555E] dark:text-[#6B7280]'
+                      : 'text-[#64748B] dark:text-[#6B7280]'
                   }
                 >
                   {renderCategoryIcon(category, 'h-3.5 w-3.5')}
                 </span>
                 <span>{category}</span>
                 <span
-                  className={`tabular-nums rounded px-1.5 py-0.5 text-[11px] ${
+                  className={`tabular-nums rounded px-1.5 py-0.5 text-[10px] sm:text-[11px] ${
                     active
                       ? 'bg-white/20 text-white dark:bg-[#0B0D0F] dark:text-[#D4B46A]'
-                      : 'bg-[#EAECE7] text-[#3B424A] dark:bg-[#0B0D0F] dark:text-[#9CA3AF]'
+                      : 'bg-[#F1F5F9] text-[#475569] dark:bg-[#0B0D0F] dark:text-[#9CA3AF]'
                   }`}
                 >
                   {formatCount(categoryCounts[category])}
@@ -241,14 +241,14 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
       </section>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between gap-4 border-t border-[#D4D7D0] dark:border-[#23282E] pt-5">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4E555E] dark:text-[#9CA3AF]">
+      <div className="flex items-center justify-between gap-4 border-t border-[#E2E8F0] dark:border-[#23282E] pt-5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-[#9CA3AF]">
           {searchQuery.trim() || selectedCategory !== 'Semua'
             ? 'Hasil Pencarian'
             : 'Daftar Publikasi'}
         </p>
         {!loading && !errorMsg && (
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#4E555E] dark:text-[#9CA3AF] tabular-nums">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#475569] dark:text-[#9CA3AF] tabular-nums">
             {formatCount(filteredPublications.length)} Publikasi Ditemukan
           </p>
         )}
@@ -258,7 +258,7 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
       {errorMsg && (
         <section
           role="alert"
-          className="rounded-lg border border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+          className="rounded-lg border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
@@ -291,13 +291,13 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#13171A] overflow-hidden animate-pulse"
+              className="rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] overflow-hidden animate-pulse"
             >
-              <div className="aspect-[16/10] w-full bg-[#E8EAE4] dark:bg-[#1C2127]" />
+              <div className="aspect-[16/10] w-full bg-[#F1F5F9] dark:bg-[#1C2127]" />
               <div className="p-5 space-y-3">
-                <div className="h-3 w-28 rounded bg-[#E8EAE4] dark:bg-[#1C2127]" />
-                <div className="h-5 w-3/4 rounded bg-[#E8EAE4] dark:bg-[#1C2127]" />
-                <div className="h-4 w-full rounded bg-[#E8EAE4] dark:bg-[#1C2127]" />
+                <div className="h-3 w-28 rounded bg-[#F1F5F9] dark:bg-[#1C2127]" />
+                <div className="h-5 w-3/4 rounded bg-[#F1F5F9] dark:bg-[#1C2127]" />
+                <div className="h-4 w-full rounded bg-[#F1F5F9] dark:bg-[#1C2127]" />
               </div>
             </div>
           ))}
@@ -306,12 +306,12 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
 
       {/* Empty State */}
       {!loading && !errorMsg && filteredPublications.length === 0 && (
-        <section className="rounded-xl border border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-6 py-12 text-center shadow-[0_1px_3px_rgba(17,20,24,0.04)] dark:shadow-none">
-          <FileText className="mx-auto h-8 w-8 text-[#4E555E] dark:text-[#6B7280]" />
-          <h2 className="mt-3 text-base font-semibold text-[#111418] dark:text-[#F8FAFC]">
+        <section className="rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-6 py-12 text-center shadow-2xs dark:shadow-none">
+          <FileText className="mx-auto h-8 w-8 text-[#64748B] dark:text-[#6B7280]" />
+          <h2 className="mt-3 text-sm sm:text-base font-semibold text-[#111418] dark:text-[#F8FAFC]">
             Belum ada publikasi yang ditemukan
           </h2>
-          <p className="mt-1 text-sm text-[#4E555E] dark:text-[#9CA3AF]">
+          <p className="mt-1 text-xs sm:text-sm text-[#475569] dark:text-[#9CA3AF]">
             {searchQuery
               ? 'Tidak ada dokumen yang cocok dengan kata kunci pencarian Anda.'
               : 'Belum ada konten yang diterbitkan pada kategori ini.'}
@@ -323,7 +323,7 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
                 onSearchChange('');
                 onSelectCategory('Semua');
               }}
-              className="mt-4 inline-flex items-center px-4 py-2 rounded-md text-xs font-medium border border-[#D4D7D0] dark:border-[#23282E] text-[#111418] dark:text-[#F1F3F5] hover:bg-[#EAECE7] dark:hover:bg-[#1C2127] transition-colors cursor-pointer"
+              className="mt-4 inline-flex items-center px-4 py-2 rounded-md text-xs font-medium border border-[#E2E8F0] dark:border-[#23282E] text-[#111418] dark:text-[#F1F3F5] hover:bg-[#F1F5F9] dark:hover:bg-[#1C2127] transition-colors cursor-pointer"
             >
               Tampilkan Semua Publikasi
             </button>
@@ -331,7 +331,7 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
         </section>
       )}
 
-      {/* Cards Grid (Reference 1 & 2 Layout) */}
+      {/* Cards Grid */}
       {!loading && !errorMsg && filteredPublications.length > 0 && (
         <section
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
@@ -349,12 +349,12 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
                 }}
                 tabIndex={0}
                 role="button"
-                className="group h-full flex flex-col rounded-xl border border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#13171A] overflow-hidden shadow-[0_1px_3px_rgba(17,20,24,0.05)] hover:shadow-[0_6px_16px_rgba(17,20,24,0.08)] dark:shadow-none dark:hover:shadow-none hover:border-[#334728] dark:hover:border-[#D4B46A] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334728] dark:focus-visible:ring-[#D4B46A]"
+                className="group h-full flex flex-col rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] overflow-hidden shadow-2xs hover:shadow-md dark:shadow-none dark:hover:shadow-none hover:border-[#275D38] dark:hover:border-[#D4B46A] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#275D38] dark:focus-visible:ring-[#D4B46A]"
               >
                 {/* Cover Image with Category Overlay */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E8EAE4] dark:bg-[#0B0D0F] border-b border-[#D4D7D0] dark:border-[#23282E]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1F5F9] dark:bg-[#0B0D0F] border-b border-[#E2E8F0] dark:border-[#23282E]">
                   <CardCoverImage src={pub.image_url} alt={pub.title} />
-                  <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/75 backdrop-blur-sm px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white border border-white/10">
+                  <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/75 backdrop-blur-sm px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-white border border-white/10">
                     {renderCategoryIcon(pub.category, 'h-3 w-3 text-[#D4B46A]')}
                     <span>{pub.category}</span>
                   </div>
@@ -363,17 +363,17 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
                 {/* Card Body */}
                 <div className="flex-1 flex flex-col justify-between p-4 sm:p-5">
                   <div>
-                    <div className="flex items-center gap-1.5 text-xs text-[#4E555E] dark:text-[#9CA3AF]">
+                    <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#64748B] dark:text-[#9CA3AF]">
                       <Calendar className="h-3.5 w-3.5 shrink-0" />
                       <span>{formatDateIndonesian(pub.created_at)}</span>
                     </div>
 
-                    <h2 className="mt-2 font-serif-editorial text-lg sm:text-xl font-bold leading-snug text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#334728] dark:group-hover:text-[#D4B46A] transition-colors line-clamp-2">
+                    <h2 className="mt-2 font-serif-editorial text-base sm:text-[17px] font-bold leading-snug text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors line-clamp-2">
                       {pub.title}
                     </h2>
 
-                    <p className="mt-2 text-xs sm:text-sm text-[#4A515A] dark:text-[#9CA3AF] leading-relaxed line-clamp-2">
-                      <span className="font-semibold text-[#1E2228] dark:text-[#D5DBE3]">
+                    <p className="mt-2 text-xs sm:text-[13px] text-[#475569] dark:text-[#9CA3AF] leading-relaxed line-clamp-2">
+                      <span className="font-semibold text-[#1E293B] dark:text-[#D5DBE3]">
                         — {pub.author}
                       </span>{' '}
                       · {pub.summary}
@@ -381,7 +381,7 @@ export const PublicationFeed: React.FC<PublicationFeedProps> = ({
                   </div>
 
                   {/* Card Footer */}
-                  <div className="mt-4 pt-3.5 border-t border-[#E4E6E0] dark:border-[#23282E] flex items-center justify-between text-xs text-[#4E555E] dark:text-[#9CA3AF] tabular-nums">
+                  <div className="mt-4 pt-3 border-t border-[#F1F5F9] dark:border-[#23282E] flex items-center justify-between text-[11px] sm:text-xs text-[#64748B] dark:text-[#9CA3AF] tabular-nums">
                     <span className="inline-flex items-center gap-1.5">
                       <Eye className="h-3.5 w-3.5" />
                       <span>{formatCount(pub.views)} dilihat</span>

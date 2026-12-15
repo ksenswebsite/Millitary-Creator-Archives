@@ -40,7 +40,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           type="button"
           onClick={handleClick}
-          className="sm:hidden w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-md text-sm font-medium text-[#334728] dark:text-[#D4B46A] hover:bg-[#F5F6F2] dark:hover:bg-[#13171A]/60 transition-colors cursor-pointer"
+          className="sm:hidden w-full flex items-center gap-2.5 text-left px-3 py-2.5 rounded-md text-xs sm:text-sm font-medium text-[#275D38] dark:text-[#D4B46A] hover:bg-[#F8FAFC] dark:hover:bg-[#13171A]/60 transition-colors cursor-pointer"
         >
           <Download className="h-4 w-4 shrink-0" />
           <span>Pasang Aplikasi</span>
@@ -54,9 +54,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           onClick={handleClick}
           aria-label="Pasang aplikasi MC – Military Creator"
           title="Pasang Aplikasi"
-          className="hidden sm:inline-flex h-10 items-center gap-1.5 px-3 rounded-md border border-[#D4D7D0] dark:border-[#23282E] bg-[#F5F6F2] dark:bg-[#13171A] text-xs font-semibold text-[#111418] dark:text-[#F1F3F5] hover:bg-[#E8EAE4] dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#334728] dark:focus-visible:ring-[#D4B46A] whitespace-nowrap"
+          className="hidden sm:inline-flex h-10 items-center gap-1.5 px-3 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F1F5F9] dark:bg-[#13171A] text-xs font-semibold text-[#111418] dark:text-[#F1F3F5] hover:bg-[#E2E8F0] dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#275D38] dark:focus-visible:ring-[#D4B46A] whitespace-nowrap"
         >
-          <Download className="h-3.5 w-3.5 text-[#334728] dark:text-[#D4B46A]" />
+          <Download className="h-3.5 w-3.5 text-[#275D38] dark:text-[#D4B46A]" />
           <span>Pasang</span>
         </motion.button>
       )}
@@ -70,13 +70,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           onClick={() => setShowIOSGuide(false)}
         >
           <div
-            className="w-full max-w-sm rounded-xl border border-[#D4D7D0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 sm:p-6 shadow-xl text-[#111418] dark:text-[#F1F3F5]"
+            className="w-full max-w-sm rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 sm:p-6 shadow-xl text-[#111418] dark:text-[#F1F3F5]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <h3
                 id="ios-install-title"
-                className="text-base font-bold text-[#111418] dark:text-white"
+                className="text-sm sm:text-base font-bold text-[#111418] dark:text-white"
               >
                 Pasang di iPhone / iPad
               </h3>
@@ -84,21 +84,21 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
                 aria-label="Tutup panduan"
-                className="p-1 rounded-md text-[#4E555E] hover:text-[#111418] dark:text-[#9CA3AF] dark:hover:text-white cursor-pointer"
+                className="p-1 rounded-md text-[#475569] hover:text-[#111418] dark:text-[#9CA3AF] dark:hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <ol className="mt-4 space-y-3 text-sm text-[#3B424A] dark:text-[#B0B7C0]">
+            <ol className="mt-4 space-y-3 text-xs sm:text-sm text-[#334155] dark:text-[#B0B7C0]">
               <li className="flex items-start gap-2.5">
-                <Share className="h-4 w-4 mt-0.5 shrink-0 text-[#334728] dark:text-[#D4B46A]" />
+                <Share className="h-4 w-4 mt-0.5 shrink-0 text-[#275D38] dark:text-[#D4B46A]" />
                 <span>
                   Ketuk tombol <strong>Bagikan (Share)</strong> pada bilah navigasi Safari.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <PlusSquare className="h-4 w-4 mt-0.5 shrink-0 text-[#334728] dark:text-[#D4B46A]" />
+                <PlusSquare className="h-4 w-4 mt-0.5 shrink-0 text-[#275D38] dark:text-[#D4B46A]" />
                 <span>
                   Gulir ke bawah lalu pilih <strong>Tambahkan ke Layar Utama</strong>.
                 </span>
@@ -111,7 +111,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 setShowIOSGuide(false);
                 onActionDone?.();
               }}
-              className="mt-5 w-full rounded-lg bg-[#334728] dark:bg-[#D4B46A] py-2.5 text-sm font-semibold text-white dark:text-[#0B0D0F] hover:opacity-95 transition-opacity cursor-pointer"
+              className="mt-5 w-full rounded-lg bg-[#275D38] dark:bg-[#D4B46A] py-2.5 text-xs sm:text-sm font-semibold text-white dark:text-[#0B0D0F] hover:opacity-95 transition-opacity cursor-pointer"
             >
               Mengerti
             </button>

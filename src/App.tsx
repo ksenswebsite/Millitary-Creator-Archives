@@ -56,7 +56,7 @@ export default function App() {
     }
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#0B0D0F' : '#F2F3EF');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#0B0D0F' : '#F8FAFC');
     }
     setStoredTheme(theme);
   }, [theme]);
@@ -146,7 +146,7 @@ export default function App() {
         {showLoadingScreen && <LoadingScreen label={loadingLabel} />}
       </AnimatePresence>
 
-      <div className="min-h-screen flex flex-col bg-[#F2F3EF] text-[#111418] dark:bg-[#0B0D0F] dark:text-[#F1F3F5] transition-colors duration-200">
+      <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#111418] dark:bg-[#0B0D0F] dark:text-[#F1F3F5] transition-colors duration-200">
         <Navbar
           currentView={route.view}
           theme={theme}

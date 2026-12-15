@@ -28,7 +28,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
       nodes.push(
         <code
           key={key}
-          className="font-mono-tabular text-[0.875em] px-1.5 py-0.5 rounded bg-[#E6E8E2] text-[#111418] dark:bg-[#1C2127] dark:text-[#E2E6EC]"
+          className="font-mono-tabular text-[0.86em] px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#111418] dark:bg-[#1C2127] dark:text-[#E2E6EC]"
         >
           {token.slice(3, -3)}
         </code>
@@ -37,7 +37,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
       nodes.push(
         <code
           key={key}
-          className="font-mono-tabular text-[0.875em] px-1.5 py-0.5 rounded bg-[#E6E8E2] text-[#111418] dark:bg-[#1C2127] dark:text-[#E2E6EC]"
+          className="font-mono-tabular text-[0.86em] px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#111418] dark:bg-[#1C2127] dark:text-[#E2E6EC]"
         >
           {token.slice(1, -1)}
         </code>
@@ -53,7 +53,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
             href={rawUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-[#334728]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 text-[#334728] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
+            className="underline decoration-[#275D38]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
           >
             {renderInline(label, `${key}-lnk`)}
           </a>
@@ -101,7 +101,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           href={token}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-[#334728]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 break-all text-[#334728] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
+          className="underline decoration-[#275D38]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 break-all text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
         >
           {token}
         </a>
@@ -144,7 +144,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <pre
           key={`code-${i}`}
-          className="my-5 overflow-x-auto rounded-lg border border-[#D4D7D0] dark:border-[#23282E] bg-[#E8EAE4]/75 dark:bg-[#13171A] p-4 text-sm font-mono-tabular text-[#111418] dark:text-[#E2E6EC] leading-relaxed"
+          className="my-4 overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#23282E] bg-[#F1F5F9] dark:bg-[#13171A] p-3.5 text-xs sm:text-[13px] font-mono-tabular text-[#111418] dark:text-[#E2E6EC] leading-relaxed"
         >
           <code>{codeLines.join('\n')}</code>
         </pre>
@@ -163,7 +163,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <hr
           key={`hr-${i}`}
-          className="my-7 border-t border-[#D4D7D0] dark:border-[#23282E]"
+          className="my-6 border-t border-[#E2E8F0] dark:border-[#23282E]"
         />
       );
       i++;
@@ -175,7 +175,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <h3
           key={`h3-${i}`}
-          className="mt-7 mb-2.5 text-lg md:text-xl font-semibold text-[#111418] dark:text-[#F8FAFC] tracking-tight"
+          className="mt-6 mb-2 text-base md:text-[17px] font-semibold text-[#111418] dark:text-[#F8FAFC] tracking-tight"
         >
           {renderInline(trimmed.slice(4), `h3-${i}`)}
         </h3>
@@ -188,7 +188,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <h2
           key={`h2-${i}`}
-          className="mt-8 mb-3 font-serif-editorial text-xl md:text-2xl font-bold text-[#111418] dark:text-[#F8FAFC] tracking-tight"
+          className="mt-7 mb-2.5 font-serif-editorial text-lg md:text-xl font-bold text-[#111418] dark:text-[#F8FAFC] tracking-tight"
         >
           {renderInline(trimmed.slice(3), `h2-${i}`)}
         </h2>
@@ -201,7 +201,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <h2
           key={`h1-${i}`}
-          className="mt-9 mb-3 font-serif-editorial text-2xl md:text-3xl font-bold text-[#111418] dark:text-[#F8FAFC] tracking-tight"
+          className="mt-8 mb-2.5 font-serif-editorial text-xl md:text-2xl font-bold text-[#111418] dark:text-[#F8FAFC] tracking-tight"
         >
           {renderInline(trimmed.slice(2), `h1-${i}`)}
         </h2>
@@ -220,7 +220,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-6 rounded-lg border border-[#D4D7D0] border-l-4 border-l-[#334728] dark:border-[#23282E] dark:border-l-[#D4B46A] bg-white dark:bg-[#13171A] px-5 py-4 font-serif-editorial italic text-[17px] leading-relaxed text-[#272D35] dark:text-[#D5DBE3] shadow-[0_1px_2px_rgba(17,20,24,0.03)] dark:shadow-none"
+          className="my-5 rounded-lg border border-[#E2E8F0] border-l-4 border-l-[#275D38] dark:border-[#23282E] dark:border-l-[#D4B46A] bg-white dark:bg-[#13171A] px-4 py-3.5 font-serif-editorial italic text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#1E293B] dark:text-[#D5DBE3] shadow-2xs dark:shadow-none"
         >
           {quoteLines.map((qLine, qIdx) => (
             <p key={qIdx} className={qIdx > 0 ? 'mt-2' : ''}>
@@ -242,10 +242,10 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <ul
           key={`ul-${i}`}
-          className="my-4 space-y-2 pl-5 list-disc marker:text-[#334728] dark:marker:text-[#B89B5E]"
+          className="my-3.5 space-y-1.5 pl-5 list-disc marker:text-[#275D38] dark:marker:text-[#B89B5E]"
         >
           {items.map((item, idx) => (
-            <li key={idx} className="leading-[1.75] text-[#242930] dark:text-[#D5DBE3]">
+            <li key={idx} className="leading-[1.72] text-[#1E293B] dark:text-[#D5DBE3]">
               {renderInline(item, `ul-${i}-${idx}`)}
             </li>
           ))}
@@ -264,10 +264,10 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <ol
           key={`ol-${i}`}
-          className="my-4 space-y-2 pl-5 list-decimal marker:font-mono-tabular marker:text-sm marker:text-[#334728] dark:marker:text-[#B89B5E]"
+          className="my-3.5 space-y-1.5 pl-5 list-decimal marker:font-mono-tabular marker:text-xs sm:marker:text-sm marker:text-[#275D38] dark:marker:text-[#B89B5E]"
         >
           {items.map((item, idx) => (
-            <li key={idx} className="leading-[1.75] text-[#242930] dark:text-[#D5DBE3]">
+            <li key={idx} className="leading-[1.72] text-[#1E293B] dark:text-[#D5DBE3]">
               {renderInline(item, `ol-${i}-${idx}`)}
             </li>
           ))}
@@ -295,7 +295,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
     }
 
     blocks.push(
-      <p key={`p-${i}`} className="my-4 leading-[1.8] text-[#242930] dark:text-[#D5DBE3]">
+      <p key={`p-${i}`} className="my-3.5 leading-[1.72] text-[#1E293B] dark:text-[#D5DBE3]">
         {paraLines.map((pLine, pIdx) => (
           <React.Fragment key={pIdx}>
             {pIdx > 0 && <br />}
@@ -307,7 +307,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
   }
 
   return (
-    <div className={`text-[16px] md:text-[17px] max-w-none break-words ${className}`}>
+    <div className={`text-[14px] sm:text-[15px] max-w-none break-words ${className}`}>
       {blocks}
     </div>
   );
