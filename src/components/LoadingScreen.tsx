@@ -47,7 +47,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ label }) => {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="absolute inset-0 h-14 w-14 text-[#275D38] dark:text-[#D4B46A]"
+            className="absolute inset-0 h-14 w-14 text-[#1B60AD] dark:text-[#D4B46A]"
           >
             <motion.path
               d={BOOK_OUTLINE_PATH}
@@ -81,7 +81,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ label }) => {
               animate={{ scaleX: 1 }}
               transition={{ duration: 2.85, ease: 'linear' }}
               style={{ transformOrigin: 'left' }}
-              className="h-full w-full bg-[#275D38] dark:bg-[#D4B46A]"
+              className="h-full w-full bg-[#1B60AD] dark:bg-[#D4B46A]"
             />
           </div>
         </div>

@@ -213,7 +213,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
         <button
           type="button"
           onClick={() => navigateTo('/')}
-          className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] hover:opacity-90 transition-opacity cursor-pointer"
+          className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold bg-[#F5A623] text-[#061B30] hover:bg-[#E09112] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:hover:opacity-90 transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Kembali ke Daftar Publikasi</span>
@@ -261,7 +261,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
             onSelectCategory?.(publication.category);
             navigateTo('/publikasi');
           }}
-          className="text-[#111418] dark:text-[#E2E6EC] font-medium hover:text-[#275D38] dark:hover:text-[#D4B46A] transition-colors cursor-pointer"
+          className="text-[#111418] dark:text-[#E2E6EC] font-medium hover:text-[#1B60AD] dark:hover:text-[#D4B46A] transition-colors cursor-pointer"
         >
           {publication.category}
         </button>
@@ -270,7 +270,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
       {/* Article Header */}
       <article className="mt-5">
         <header className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#275D38] dark:text-[#D4B46A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#1B60AD] dark:text-[#D4B46A]">
             {publication.category}
           </p>
 
@@ -286,7 +286,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
           <div className="mt-5 border-t border-b border-[#E2E8F0] dark:border-[#23282E] py-3.5 space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <p className="text-sm font-semibold text-[#275D38] dark:text-[#D4B46A]">
+                <p className="text-sm font-semibold text-[#1B60AD] dark:text-[#D4B46A]">
                   {publication.author}
                 </p>
                 <p className="mt-0.5 text-xs text-[#475569] dark:text-[#9CA3AF] tabular-nums">
@@ -380,7 +380,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                 >
                   {copied ? (
                     <>
-                      <Check className="h-4 w-4 text-[#275D38] dark:text-[#D4B46A]" />
+                      <Check className="h-4 w-4 text-[#1B60AD] dark:text-[#D4B46A]" />
                       <span>Tersalin</span>
                     </>
                   ) : (
@@ -397,7 +397,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                 aria-pressed={liked}
                 className={`inline-flex items-center gap-2 h-9 px-4 rounded-full text-xs font-semibold border transition-colors cursor-pointer tabular-nums shrink-0 ${
                   liked
-                    ? 'bg-[#275D38] text-white border-[#275D38] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
+                    ? 'bg-[#F5A623] text-[#061B30] border-[#E09112] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:border-[#D4B46A]'
                     : 'bg-white dark:bg-[#13171A] text-[#111418] dark:text-[#F1F3F5] border-[#E2E8F0] dark:border-[#23282E] hover:bg-[#F1F5F9] dark:hover:bg-[#1C2127] shadow-2xs dark:shadow-none'
                 }`}
               >
@@ -450,7 +450,7 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
               onResetHome?.();
               navigateTo('/publikasi');
             }}
-            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity cursor-pointer"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#1B60AD] dark:text-[#D4B46A] hover:opacity-80 transition-opacity cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" />
             <span>Semua konten</span>
@@ -507,10 +507,10 @@ export const PublicationDetail: React.FC<PublicationDetailProps> = ({
                   className="group flex items-start justify-between gap-4 sm:gap-5 py-4 cursor-pointer"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#275D38] dark:text-[#D4B46A]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#1B60AD] dark:text-[#D4B46A]">
                       {rel.category}
                     </p>
-                    <h3 className="mt-1 font-serif-editorial text-[15px] sm:text-base font-bold leading-snug text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors">
+                    <h3 className="mt-1 font-serif-editorial text-[15px] sm:text-base font-bold leading-snug text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#1B60AD] dark:group-hover:text-[#D4B46A] transition-colors">
                       {rel.title}
                     </h3>
                     <p className="mt-1.5 text-xs text-[#475569] dark:text-[#9CA3AF] tabular-nums">

@@ -546,7 +546,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
       <main className="mx-auto max-w-md px-4 py-12 sm:py-16">
         <section className="rounded-lg border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-6 sm:p-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] text-[#275D38] dark:text-[#D4B46A]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] text-[#1B60AD] dark:text-[#D4B46A]">
               <Lock className="h-5 w-5" />
             </div>
             <div>
@@ -585,7 +585,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@militarycreator.id"
-                className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
               />
             </div>
 
@@ -605,7 +605,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan kata sandi"
-                  className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] pl-3.5 pr-10 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                  className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] pl-3.5 pr-10 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                 />
                 <button
                   type="button"
@@ -625,7 +625,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             <button
               type="submit"
               disabled={loginLoading}
-              className="w-full h-11 rounded-md bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
+              className="w-full h-11 rounded-md bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
             >
               {loginLoading ? 'Memverifikasi...' : 'Masuk'}
             </button>
@@ -666,7 +666,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
       {/* Admin Top Header */}
       <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E2E8F0] dark:border-[#23282E] pb-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#275D38] dark:text-[#D4B46A]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#1B60AD] dark:text-[#D4B46A]">
             Panel Pengelola
           </p>
           <h1 className="mt-1 font-serif-editorial text-2xl sm:text-3xl font-bold text-[#111418] dark:text-[#F8FAFC]">
@@ -705,7 +705,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
           role="status"
           className={`mt-5 rounded-md border px-4 py-3 text-xs sm:text-sm flex items-center justify-between gap-3 ${
             notice.type === 'success'
-              ? 'border-[#275D38]/35 bg-[#275D38]/10 text-[#1E472B] dark:border-[#D4B46A]/40 dark:bg-[#D4B46A]/10 dark:text-[#D4B46A]'
+              ? 'border-[#1B60AD]/35 bg-[#1B60AD]/10 text-[#1B60AD] dark:border-[#D4B46A]/40 dark:bg-[#D4B46A]/10 dark:text-[#D4B46A]'
               : 'border-red-300 bg-red-50 text-red-900 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200'
           }`}
         >
@@ -788,7 +788,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             onClick={() => setActiveTab('publications')}
             className={`pb-2.5 sm:pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'publications'
-                ? 'border-[#275D38] text-[#111418] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
+                ? 'border-[#1B60AD] text-[#111418] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
                 : 'border-transparent text-[#475569] dark:text-[#9CA3AF] hover:text-[#111418] dark:hover:text-[#F1F3F5]'
             }`}
           >
@@ -802,7 +802,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             onClick={() => setActiveTab('link-hub')}
             className={`pb-2.5 sm:pb-3 text-sm font-semibold border-b-2 transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
               activeTab === 'link-hub'
-                ? 'border-[#275D38] text-[#111418] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
+                ? 'border-[#1B60AD] text-[#111418] dark:border-[#D4B46A] dark:text-[#F8FAFC]'
                 : 'border-transparent text-[#475569] dark:text-[#9CA3AF] hover:text-[#111418] dark:hover:text-[#F1F3F5]'
             }`}
           >
@@ -816,7 +816,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             <button
               type="button"
               onClick={openCreatePub}
-              className="w-full sm:w-auto inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 px-4 rounded-md bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 px-4 rounded-md bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus className="h-4 w-4 shrink-0" />
               <span>Tambah Publikasi</span>
@@ -825,7 +825,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
             <button
               type="button"
               onClick={openCreateLink}
-              className="w-full sm:w-auto inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 px-4 rounded-md bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 px-4 rounded-md bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus className="h-4 w-4 shrink-0" />
               <span>Tambah Tautan</span>
@@ -873,7 +873,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     value={pubTitle}
                     onChange={(e) => handleTitleChange(e.target.value)}
                     placeholder="Contoh: Sejarah Perkembangan Doktrin Pertahanan Laut Nusantara"
-                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   />
                 </div>
 
@@ -894,7 +894,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                       setPubSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'));
                     }}
                     placeholder="perang-dunia-2"
-                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm font-mono-tabular text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm font-mono-tabular text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   />
                   <p className="mt-1 text-[11px] text-[#475569] dark:text-[#9CA3AF] truncate">
                     Pratinjau tautan: {buildPublicationPath(slugify(pubSlug || pubTitle) || 'judul')}
@@ -913,7 +913,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                       id="pub-category"
                       value={pubCategory}
                       onChange={(e) => setPubCategory(e.target.value as PublicationCategory)}
-                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                     >
                       {PUBLICATION_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -939,7 +939,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                       value={pubAuthor}
                       onChange={(e) => setPubAuthor(e.target.value)}
                       placeholder="Tim Redaksi MC"
-                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                     />
                   </div>
                 </div>
@@ -965,7 +965,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     value={pubSummary}
                     onChange={(e) => setPubSummary(e.target.value)}
                     placeholder="Ringkasan singkat isi dokumen untuk tampilan daftar dan tajuk artikel..."
-                    className="w-full rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] p-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] p-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   />
                 </div>
 
@@ -1038,7 +1038,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                           value={pubImageCaption}
                           onChange={(e) => setPubImageCaption(e.target.value)}
                           placeholder="Contoh: Arsip Dokumentasi Latihan Gabungan 2025"
-                          className="w-full h-10 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                          className="w-full h-10 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                         />
                       </div>
                     </div>
@@ -1066,7 +1066,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                       type="checkbox"
                       checked={pubPublished}
                       onChange={(e) => setPubPublished(e.target.checked)}
-                      className="h-4 w-4 accent-[#275D38] dark:accent-[#D4B46A]"
+                      className="h-4 w-4 accent-[#1B60AD] dark:accent-[#D4B46A]"
                     />
                     <span>Terbitkan publikasi agar dapat diakses pengunjung</span>
                   </label>
@@ -1082,7 +1082,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     <button
                       type="submit"
                       disabled={savingPub || uploadingImage}
-                      className="inline-flex h-10 items-center gap-2 px-5 rounded-md bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
+                      className="inline-flex h-10 items-center gap-2 px-5 rounded-md bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
                     >
                       <Save className="h-4 w-4" />
                       <span>{savingPub ? 'Menyimpan...' : 'Simpan Publikasi'}</span>
@@ -1109,12 +1109,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-semibold text-[#275D38] dark:text-[#D4B46A]">
+                          <span className="font-semibold text-[#1B60AD] dark:text-[#D4B46A]">
                             {pub.category}
                           </span>
                           <span aria-hidden="true" className="text-[#6B7280]">·</span>
                           {pub.is_published ? (
-                            <span className="text-[#275D38] dark:text-[#84A96C] font-medium">
+                            <span className="text-[#1B60AD] dark:text-[#84A96C] font-medium">
                               Terbit
                             </span>
                           ) : (
@@ -1211,12 +1211,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                             {pub.author} · {formatDateIndonesian(pub.created_at)}
                           </p>
                         </td>
-                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#275D38] dark:text-[#D4B46A]">
+                        <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-[#1B60AD] dark:text-[#D4B46A]">
                           {pub.category}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap text-xs">
                           {pub.is_published ? (
-                            <span className="text-[#275D38] dark:text-[#84A96C] font-medium">
+                            <span className="text-[#1B60AD] dark:text-[#84A96C] font-medium">
                               Terbit
                             </span>
                           ) : (
@@ -1324,7 +1324,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     value={linkTitle}
                     onChange={(e) => setLinkTitle(e.target.value)}
                     placeholder="Contoh: Saluran WhatsApp Resmi MC"
-                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   />
                 </div>
 
@@ -1342,7 +1342,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     value={linkUrl}
                     onChange={(e) => setLinkUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   />
                 </div>
 
@@ -1360,7 +1360,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     value={linkDesc}
                     onChange={(e) => setLinkDesc(e.target.value)}
                     placeholder="Penjelasan singkat tentang grup, saluran, atau tautan..."
-                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3.5 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   />
                 </div>
 
@@ -1375,7 +1375,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     id="link-category"
                     value={linkCategory}
                     onChange={(e) => setLinkCategory(e.target.value as LinkHubCategory)}
-                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                    className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                   >
                     {LINK_HUB_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -1397,7 +1397,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                       id="link-icon"
                       value={linkIcon}
                       onChange={(e) => setLinkIcon(e.target.value)}
-                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                     >
                       {LINK_ICON_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -1421,7 +1421,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                       max={9999}
                       value={linkSortOrder}
                       onChange={(e) => setLinkSortOrder(Number(e.target.value))}
-                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm tabular-nums text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#275D38] dark:focus:ring-[#D4B46A]"
+                      className="w-full h-11 rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] px-3 text-sm tabular-nums text-[#111418] dark:text-[#F1F3F5] focus:outline-none focus:ring-2 focus:ring-[#1B60AD] dark:focus:ring-[#D4B46A]"
                     />
                   </div>
                 </div>
@@ -1433,7 +1433,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                     type="checkbox"
                     checked={linkActive}
                     onChange={(e) => setLinkActive(e.target.checked)}
-                    className="h-4 w-4 accent-[#275D38] dark:accent-[#D4B46A]"
+                    className="h-4 w-4 accent-[#1B60AD] dark:accent-[#D4B46A]"
                   />
                   <span>Tampilkan tautan di halaman Link Hub</span>
                 </label>
@@ -1449,7 +1449,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                   <button
                     type="submit"
                     disabled={savingLink}
-                    className="inline-flex h-10 items-center gap-2 px-5 rounded-md bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
+                    className="inline-flex h-10 items-center gap-2 px-5 rounded-md bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F] text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 cursor-pointer"
                   >
                     <Save className="h-4 w-4" />
                     <span>{savingLink ? 'Menyimpan...' : 'Simpan Tautan'}</span>
@@ -1473,7 +1473,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] text-[#275D38] dark:text-[#D4B46A]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F8FAFC] dark:bg-[#0B0D0F] text-[#1B60AD] dark:text-[#D4B46A]">
                       {renderLinkIcon(item.icon, 'h-4 w-4')}
                     </div>
                     <div className="min-w-0">
@@ -1481,7 +1481,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onPublicDataChanged }) =
                         <p className="text-sm font-semibold text-[#111418] dark:text-[#F8FAFC] truncate">
                           {item.title}
                         </p>
-                        <span className="text-xs text-[#275D38] dark:text-[#D4B46A]">
+                        <span className="text-xs text-[#1B60AD] dark:text-[#D4B46A]">
                           · {item.category}
                         </span>
                         {!item.is_active && (

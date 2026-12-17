@@ -52,7 +52,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={this.handleReload}
-              className="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#275D38] text-white hover:bg-[#1E472B] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:hover:opacity-90 transition-all cursor-pointer"
+              className="mt-5 inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#1B60AD] text-white hover:bg-[#144B8A] dark:bg-[#D4B46A] dark:text-[#0B0D0F] dark:hover:opacity-90 transition-all cursor-pointer"
             >
               Muat Ulang Halaman
             </button>

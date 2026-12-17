@@ -89,13 +89,13 @@ export const ServiceInfoSection: React.FC<ServiceInfoSectionProps> = ({
               key={item.id}
               type="button"
               onClick={() => setSelectedService(item)}
-              className="group text-left flex flex-col justify-between rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 hover:border-[#275D38] dark:hover:border-[#D4B46A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#275D38] dark:focus-visible:ring-[#D4B46A]"
+              className="group text-left flex flex-col justify-between rounded-xl border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-5 hover:border-[#1B60AD] dark:hover:border-[#D4B46A] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B60AD] dark:focus-visible:ring-[#D4B46A]"
             >
               <div>
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#F1F5F9] dark:bg-[#0B0D0F] text-[#275D38] dark:text-[#D4B46A]">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8F0FB] dark:bg-[#0B0D0F] text-[#1B60AD] dark:text-[#D4B46A]">
                   <IconComponent className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-base font-bold text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors">
+                <h3 className="mt-4 text-base font-bold text-[#061B30] dark:text-[#F8FAFC] group-hover:text-[#1B60AD] dark:group-hover:text-[#D4B46A] transition-colors">
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
@@ -103,7 +103,7 @@ export const ServiceInfoSection: React.FC<ServiceInfoSectionProps> = ({
                 </p>
               </div>
 
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#275D38] dark:text-[#D4B46A]">
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#1B60AD] dark:text-[#D4B46A]">
                 <span>Lihat detail</span>
                 <ChevronRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
@@ -136,7 +136,7 @@ export const ServiceInfoSection: React.FC<ServiceInfoSectionProps> = ({
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] dark:bg-[#0B0D0F] text-[#275D38] dark:text-[#D4B46A]">
+                  <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F1F5F9] dark:bg-[#0B0D0F] text-[#1B60AD] dark:text-[#D4B46A]">
                     <selectedService.Icon className="h-5 w-5" />
                   </div>
                   <h3
@@ -151,7 +151,7 @@ export const ServiceInfoSection: React.FC<ServiceInfoSectionProps> = ({
                   type="button"
                   onClick={() => setSelectedService(null)}
                   aria-label="Tutup informasi layanan"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:text-[#111418] hover:bg-[#F1F5F9] dark:text-[#9CA3AF] dark:hover:text-white dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#275D38] dark:focus-visible:ring-[#D4B46A]"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:text-[#111418] hover:bg-[#F1F5F9] dark:text-[#9CA3AF] dark:hover:text-white dark:hover:bg-[#1C2127] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B60AD] dark:focus-visible:ring-[#D4B46A]"
                 >
                   <X className="h-5 w-5" />
                 </button>

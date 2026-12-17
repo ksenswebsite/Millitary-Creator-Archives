@@ -78,7 +78,7 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
   return (
     <main className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
       <section className="border-b border-[#E2E8F0] dark:border-[#23282E] pb-5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#275D38] dark:text-[#D4B46A]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#1B60AD] dark:text-[#D4B46A]">
           Direktori Resmi Komunitas
         </p>
         <h1 className="mt-2 font-serif-editorial text-[26px] sm:text-[32px] font-bold tracking-tight text-[#111418] dark:text-[#F8FAFC]">
@@ -149,14 +149,14 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-start justify-between gap-4 rounded-lg border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-4 shadow-2xs hover:shadow-sm dark:shadow-none dark:hover:shadow-none hover:border-[#275D38] dark:hover:border-[#D4B46A] transition-all h-full"
+                      className="group flex items-start justify-between gap-4 rounded-lg border border-[#E2E8F0] dark:border-[#23282E] bg-white dark:bg-[#13171A] p-4 shadow-2xs hover:shadow-sm dark:shadow-none dark:hover:shadow-none hover:border-[#1B60AD] dark:hover:border-[#D4B46A] transition-all h-full"
                     >
                       <div className="flex items-start gap-3.5 min-w-0">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#F1F5F9] dark:bg-[#0B0D0F] text-[#275D38] dark:text-[#D4B46A]">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#23282E] bg-[#E8F0FB] dark:bg-[#0B0D0F] text-[#1B60AD] dark:text-[#D4B46A]">
                           {renderLinkIcon(item.icon, 'h-4 w-4')}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-[15px] font-semibold text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors truncate">
+                          <h3 className="text-[15px] font-semibold text-[#111418] dark:text-[#F8FAFC] group-hover:text-[#1B60AD] dark:group-hover:text-[#D4B46A] transition-colors truncate">
                             {item.title}
                           </h3>
                           {item.description && (
@@ -169,7 +169,7 @@ export const LinkHubView: React.FC<LinkHubViewProps> = ({
                           </p>
                         </div>
                       </div>
-                      <ExternalLink className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#275D38] dark:group-hover:text-[#D4B46A] transition-colors mt-0.5" />
+                      <ExternalLink className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#1B60AD] dark:group-hover:text-[#D4B46A] transition-colors mt-0.5" />
                     </a>
                   </ScrollReveal>
                 ))}

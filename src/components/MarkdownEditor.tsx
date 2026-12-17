@@ -203,7 +203,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
             onClick={() => setViewMode('write')}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
               viewMode === 'write'
-                ? 'bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F]'
+                ? 'bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F]'
                 : 'text-[#475569] dark:text-[#9CA3AF]'
             }`}
           >
@@ -215,7 +215,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
             onClick={() => setViewMode('preview')}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
               viewMode === 'preview'
-                ? 'bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F]'
+                ? 'bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F]'
                 : 'text-[#475569] dark:text-[#9CA3AF]'
             }`}
           >
@@ -227,7 +227,7 @@ export const MarkdownEditor: React.FC<MarkdownEditorProps> = ({
             onClick={() => setViewMode('split')}
             className={`hidden lg:inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
               viewMode === 'split'
-                ? 'bg-[#275D38] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F]'
+                ? 'bg-[#1B60AD] text-white dark:bg-[#D4B46A] dark:text-[#0B0D0F]'
                 : 'text-[#475569] dark:text-[#9CA3AF]'
             }`}
           >

@@ -53,7 +53,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
             href={rawUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline decoration-[#275D38]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
+            className="underline decoration-[#1B60AD]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 text-[#1B60AD] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
           >
             {renderInline(label, `${key}-lnk`)}
           </a>
@@ -101,7 +101,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           href={token}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-[#275D38]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 break-all text-[#275D38] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
+          className="underline decoration-[#1B60AD]/50 dark:decoration-[#D4B46A]/60 underline-offset-4 break-all text-[#1B60AD] dark:text-[#D4B46A] hover:opacity-80 transition-opacity"
         >
           {token}
         </a>
@@ -220,7 +220,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <blockquote
           key={`bq-${i}`}
-          className="my-5 rounded-lg border border-[#E2E8F0] border-l-4 border-l-[#275D38] dark:border-[#23282E] dark:border-l-[#D4B46A] bg-white dark:bg-[#13171A] px-4 py-3.5 font-serif-editorial text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#1E293B] dark:text-[#D5DBE3] shadow-2xs dark:shadow-none"
+          className="my-5 rounded-lg border border-[#E2E8F0] border-l-4 border-l-[#1B60AD] dark:border-[#23282E] dark:border-l-[#D4B46A] bg-white dark:bg-[#13171A] px-4 py-3.5 font-serif-editorial text-[15.5px] sm:text-[16.5px] leading-relaxed text-[#1E293B] dark:text-[#D5DBE3] shadow-2xs dark:shadow-none"
         >
           {quoteLines.map((qLine, qIdx) => (
             <p key={qIdx} className={qIdx > 0 ? 'mt-2' : ''}>
@@ -242,7 +242,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <ul
           key={`ul-${i}`}
-          className="my-3.5 space-y-1.5 pl-5 list-disc marker:text-[#275D38] dark:marker:text-[#B89B5E]"
+          className="my-3.5 space-y-1.5 pl-5 list-disc marker:text-[#1B60AD] dark:marker:text-[#B89B5E]"
         >
           {items.map((item, idx) => (
             <li key={idx} className="leading-[1.72] text-[#1E293B] dark:text-[#D5DBE3]">
@@ -264,7 +264,7 @@ export const WhatsAppMarkdown: React.FC<WhatsAppMarkdownProps> = ({
       blocks.push(
         <ol
           key={`ol-${i}`}
-          className="my-3.5 space-y-1.5 pl-5 list-decimal marker:font-mono-tabular marker:text-sm marker:text-[#275D38] dark:marker:text-[#B89B5E]"
+          className="my-3.5 space-y-1.5 pl-5 list-decimal marker:font-mono-tabular marker:text-sm marker:text-[#1B60AD] dark:marker:text-[#B89B5E]"
         >
           {items.map((item, idx) => (
             <li key={idx} className="leading-[1.72] text-[#1E293B] dark:text-[#D5DBE3]">

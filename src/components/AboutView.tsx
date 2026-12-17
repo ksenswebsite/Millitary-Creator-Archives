@@ -49,7 +49,7 @@ export const AboutView: React.FC = () => {
             </h3>
             <ol className="mt-2.5 space-y-2 text-sm leading-relaxed text-[#475569] dark:text-[#9CA3AF]">
               <li className="flex items-start gap-2">
-                <span className="font-mono-tabular text-xs font-semibold text-[#275D38] dark:text-[#D4B46A] mt-0.5 shrink-0">
+                <span className="font-mono-tabular text-xs font-semibold text-[#1B60AD] dark:text-[#D4B46A] mt-0.5 shrink-0">
                   01.
                 </span>
                 <span>
@@ -58,7 +58,7 @@ export const AboutView: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-mono-tabular text-xs font-semibold text-[#275D38] dark:text-[#D4B46A] mt-0.5 shrink-0">
+                <span className="font-mono-tabular text-xs font-semibold text-[#1B60AD] dark:text-[#D4B46A] mt-0.5 shrink-0">
                   02.
                 </span>
                 <span>
@@ -67,7 +67,7 @@ export const AboutView: React.FC = () => {
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-mono-tabular text-xs font-semibold text-[#275D38] dark:text-[#D4B46A] mt-0.5 shrink-0">
+                <span className="font-mono-tabular text-xs font-semibold text-[#1B60AD] dark:text-[#D4B46A] mt-0.5 shrink-0">
                   03.
                 </span>
                 <span>
